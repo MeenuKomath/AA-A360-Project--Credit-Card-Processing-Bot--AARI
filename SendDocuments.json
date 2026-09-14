@@ -1,0 +1,2354 @@
+{
+  "triggers": [],
+  "nodes": [
+    {
+      "uid": "2c8e51c5-33ba-41e2-bac8-4ff0b2bcd4ac",
+      "commandName": "try",
+      "packageName": "ErrorHandler",
+      "children": [
+        {
+          "uid": "ac2f4089-6ae7-4c91-92eb-56e25957ce65",
+          "commandName": "Comment",
+          "packageName": "Comment",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "comment",
+              "value": {
+                "type": "STRING",
+                "string": "Application Upload to Digisiner server through Curl Request Passing as Batch File"
+              }
+            }
+          ]
+        },
+        {
+          "uid": "e02c0eb3-9223-4bb2-8c79-9f3378d92f25",
+          "commandName": "toString",
+          "packageName": "Datetime",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "source",
+              "value": {
+                "type": "DATETIME",
+                "expression": "$System:Date$"
+              }
+            },
+            {
+              "name": "selectPattern",
+              "value": {
+                "type": "STRING",
+                "string": "PREBUILT"
+              }
+            },
+            {
+              "name": "preBuiltPattern",
+              "value": {
+                "type": "STRING",
+                "string": "ISO_LOCAL_DATE"
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "sCurrentDay"
+          }
+        },
+        {
+          "uid": "2448b464-b9c5-4fcd-a6c0-505792b239ae",
+          "commandName": "setCellValue",
+          "packageName": "DataTable",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "table",
+              "value": {
+                "type": "VARIABLE",
+                "variableName": "DT_AppPath"
+              }
+            },
+            {
+              "name": "rowPosition",
+              "value": {
+                "type": "NUMBER",
+                "number": "0"
+              }
+            },
+            {
+              "name": "columnType",
+              "value": {
+                "type": "STRING",
+                "string": "colIndex"
+              }
+            },
+            {
+              "name": "columnIndex",
+              "value": {
+                "type": "NUMBER",
+                "number": "0"
+              }
+            },
+            {
+              "name": "value",
+              "value": {
+                "type": "STRING",
+                "expression": "$sApplicationPath$"
+              }
+            }
+          ]
+        },
+        {
+          "uid": "d53302fc-cb92-49db-8625-480847374da9",
+          "commandName": "if",
+          "packageName": "If",
+          "children": [
+            {
+              "uid": "90293ec9-2473-4141-a245-5ef79b688dad",
+              "commandName": "writeToFile",
+              "packageName": "DataTable",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "sourceTable",
+                  "value": {
+                    "type": "VARIABLE",
+                    "variableName": "DT_AppPath"
+                  }
+                },
+                {
+                  "name": "filePath",
+                  "value": {
+                    "type": "FILE",
+                    "expression": "file://$sApplicationFilePath$"
+                  }
+                },
+                {
+                  "name": "createDirectories",
+                  "value": {
+                    "type": "BOOLEAN",
+                    "boolean": true
+                  }
+                },
+                {
+                  "name": "appendToExistingFile",
+                  "value": {
+                    "type": "STRING",
+                    "string": "overwrite"
+                  }
+                },
+                {
+                  "name": "rowDelimiter",
+                  "value": {
+                    "type": "STRING",
+                    "string": "NEW_LINE"
+                  }
+                },
+                {
+                  "name": "columnDelimiter",
+                  "value": {
+                    "type": "STRING",
+                    "string": "COMMA"
+                  }
+                },
+                {
+                  "name": "encoding",
+                  "value": {
+                    "type": "STRING",
+                    "string": "ansi"
+                  }
+                }
+              ]
+            }
+          ],
+          "branches": [
+            {
+              "uid": "cdc3d817-3478-4ce1-850d-ca60a78bd7ab",
+              "commandName": "else",
+              "packageName": "If",
+              "children": [
+                {
+                  "uid": "4c5cd1ab-ec03-4c7a-9218-cff50542e309",
+                  "commandName": "throw",
+                  "packageName": "ErrorHandler",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "message",
+                      "value": {
+                        "type": "STRING",
+                        "expression": "The Application file is not exist at the specified location : $sApplicationFilePath$"
+                      }
+                    },
+                    {
+                      "name": "exceptionType",
+                      "value": {
+                        "type": "EXCEPTION",
+                        "exceptionName": "BotException",
+                        "packageName": "ErrorHandler"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "disabled": false
+            }
+          ],
+          "disabled": false,
+          "attributes": [
+            {
+              "attributes": [
+                {
+                  "name": "sourceFilePath",
+                  "value": {
+                    "type": "FILE",
+                    "expression": "file://$sApplicationFilePath$"
+                  }
+                },
+                {
+                  "name": "waitTimeout",
+                  "value": {
+                    "type": "NUMBER",
+                    "number": "3"
+                  }
+                }
+              ],
+              "name": "condition",
+              "value": {
+                "type": "CONDITIONAL",
+                "conditionalName": "fileExists",
+                "packageName": "File"
+              }
+            }
+          ]
+        },
+        {
+          "uid": "290daf88-5c38-4bda-bfdc-0d69baf16e2f",
+          "commandName": "delay",
+          "packageName": "Delay",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "delayType",
+              "value": {
+                "type": "STRING",
+                "string": "REGULAR"
+              }
+            },
+            {
+              "name": "delayTime",
+              "value": {
+                "type": "NUMBER",
+                "number": "30"
+              }
+            },
+            {
+              "name": "timeUnit",
+              "value": {
+                "type": "STRING",
+                "string": "SECONDS"
+              }
+            }
+          ]
+        },
+        {
+          "uid": "97dceb6f-4a80-48d4-8c29-aef6106cf865",
+          "commandName": "if",
+          "packageName": "If",
+          "children": [
+            {
+              "uid": "42c10c0e-cb30-4ead-8299-1377b5f8f572",
+              "commandName": "vbscript.commands.openScript",
+              "packageName": "VBScript",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "session",
+                  "value": {
+                    "type": "STRING",
+                    "string": "Default"
+                  }
+                },
+                {
+                  "name": "scriptOption",
+                  "value": {
+                    "type": "STRING",
+                    "string": "SCRIPT"
+                  }
+                },
+                {
+                  "name": "script",
+                  "value": {
+                    "type": "STRING",
+                    "string": "Function RunBatchHidden(batchPath)\n    Dim WshShell\n    Set WshShell = CreateObject(\"WScript.Shell\")\n    ' The 0 parameter runs it completely hidden, True waits for it to finish\n    WshShell.Run \"cmd.exe /c \"\"\" & batchPath & \"\"\"\", 0, True\nEnd Function"
+                  }
+                }
+              ]
+            },
+            {
+              "uid": "2b9f2cb9-f101-44c1-b024-b6be46eef0de",
+              "commandName": "vbscript.commands.executeFunction",
+              "packageName": "VBScript",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "session",
+                  "value": {
+                    "type": "STRING",
+                    "string": "Default"
+                  }
+                },
+                {
+                  "name": "functionName",
+                  "value": {
+                    "type": "STRING",
+                    "string": "RunBatchHidden"
+                  }
+                },
+                {
+                  "name": "arguments",
+                  "value": {
+                    "type": "VARIABLE",
+                    "variableName": "sBatchFilePath"
+                  }
+                }
+              ]
+            },
+            {
+              "uid": "dea1b4aa-7293-4a07-a082-c69100fd1a79",
+              "commandName": "vbscript.commands.closeScript",
+              "packageName": "VBScript",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "session",
+                  "value": {
+                    "string": "Default",
+                    "type": "STRING"
+                  }
+                }
+              ]
+            }
+          ],
+          "branches": [
+            {
+              "uid": "f2d3489f-cb55-4957-aad3-b8613e534f0b",
+              "commandName": "else",
+              "packageName": "If",
+              "children": [
+                {
+                  "uid": "0851b881-868b-415d-9ac0-fe188eb5539e",
+                  "commandName": "throw",
+                  "packageName": "ErrorHandler",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "message",
+                      "value": {
+                        "type": "STRING",
+                        "expression": "The Batch file does not exist at the specified location : $sBatchFilePath$"
+                      }
+                    },
+                    {
+                      "name": "exceptionType",
+                      "value": {
+                        "type": "EXCEPTION",
+                        "exceptionName": "BotException",
+                        "packageName": "ErrorHandler"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "disabled": false
+            }
+          ],
+          "disabled": false,
+          "attributes": [
+            {
+              "attributes": [
+                {
+                  "name": "sourceFilePath",
+                  "value": {
+                    "type": "FILE",
+                    "expression": "file://$sBatchFilePath$"
+                  }
+                },
+                {
+                  "name": "waitTimeout",
+                  "value": {
+                    "type": "NUMBER",
+                    "number": "3"
+                  }
+                }
+              ],
+              "name": "condition",
+              "value": {
+                "type": "CONDITIONAL",
+                "conditionalName": "fileExists",
+                "packageName": "File"
+              }
+            }
+          ]
+        },
+        {
+          "uid": "64cfabf8-1e63-4288-b3a0-d589fdcb3b98",
+          "commandName": "delay",
+          "packageName": "Delay",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "delayType",
+              "value": {
+                "type": "STRING",
+                "string": "REGULAR"
+              }
+            },
+            {
+              "name": "delayTime",
+              "value": {
+                "type": "NUMBER",
+                "number": "30"
+              }
+            },
+            {
+              "name": "timeUnit",
+              "value": {
+                "type": "STRING",
+                "string": "SECONDS"
+              }
+            }
+          ]
+        },
+        {
+          "uid": "6c53b59d-963e-413c-bff0-cf554b589b0a",
+          "commandName": "if",
+          "packageName": "If",
+          "children": [
+            {
+              "uid": "f361d510-7047-453b-8ba9-e8231052f172",
+              "commandName": "ReadFile",
+              "packageName": "TextFile",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "filePath",
+                  "value": {
+                    "type": "FILE",
+                    "expression": "file://$sResponseFilePath$"
+                  }
+                },
+                {
+                  "name": "encoding",
+                  "value": {
+                    "type": "STRING",
+                    "string": "FILE-ENCODING"
+                  }
+                },
+                {
+                  "name": "trimLeadingSpace",
+                  "value": {
+                    "type": "BOOLEAN",
+                    "boolean": true
+                  }
+                },
+                {
+                  "name": "trimTrailingSpace",
+                  "value": {
+                    "type": "BOOLEAN",
+                    "boolean": true
+                  }
+                }
+              ],
+              "returnTo": {
+                "type": "VARIABLE",
+                "variableName": "sUploadedDocId"
+              }
+            },
+            {
+              "uid": "22f812b3-7881-4031-9821-4ff134294c13",
+              "commandName": "beforeAfter",
+              "packageName": "String",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "sourceString",
+                  "value": {
+                    "type": "STRING",
+                    "expression": "$sUploadedDocId$"
+                  }
+                },
+                {
+                  "name": "getCharacters",
+                  "value": {
+                    "type": "STRING",
+                    "string": "BEFOREAFTER"
+                  }
+                },
+                {
+                  "name": "beforeStringInBeforeAfter",
+                  "value": {
+                    "type": "STRING",
+                    "string": "{\"document_id\":\""
+                  }
+                },
+                {
+                  "name": "beforeOccurrenceInBeforeAfter",
+                  "value": {
+                    "type": "NUMBER",
+                    "number": "1"
+                  }
+                },
+                {
+                  "name": "beforeAfterCondition",
+                  "value": {
+                    "type": "STRING",
+                    "string": "AND"
+                  }
+                },
+                {
+                  "name": "afterStringInBeforeAfter",
+                  "value": {
+                    "type": "STRING",
+                    "string": "\"}"
+                  }
+                },
+                {
+                  "name": "afterOccurrenceInBeforeAfter",
+                  "value": {
+                    "type": "NUMBER",
+                    "number": "1"
+                  }
+                },
+                {
+                  "name": "ifNoMatchFound",
+                  "value": {
+                    "type": "STRING",
+                    "string": "EMPTY"
+                  }
+                },
+                {
+                  "name": "noOfCharsToGet",
+                  "value": {
+                    "type": "STRING",
+                    "string": "ALL"
+                  }
+                },
+                {
+                  "name": "isCaseSensitive",
+                  "value": {
+                    "type": "STRING",
+                    "string": "true"
+                  }
+                },
+                {
+                  "name": "trimSpaces",
+                  "value": {
+                    "type": "BOOLEAN",
+                    "boolean": true
+                  }
+                },
+                {
+                  "name": "removeEnter",
+                  "value": {
+                    "type": "BOOLEAN",
+                    "boolean": true
+                  }
+                }
+              ],
+              "returnTo": {
+                "type": "VARIABLE",
+                "variableName": "sDocId"
+              }
+            }
+          ],
+          "branches": [
+            {
+              "uid": "ae9fdec1-1a09-40da-9979-07ea1abcac08",
+              "commandName": "else",
+              "packageName": "If",
+              "children": [
+                {
+                  "uid": "e63086bf-77c9-4a5a-b7b1-70aae34d48aa",
+                  "commandName": "throw",
+                  "packageName": "ErrorHandler",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "message",
+                      "value": {
+                        "type": "STRING",
+                        "expression": "The Response file does not exist at the location :$sResponseFilePath$"
+                      }
+                    },
+                    {
+                      "name": "exceptionType",
+                      "value": {
+                        "type": "EXCEPTION",
+                        "exceptionName": "BotException",
+                        "packageName": "ErrorHandler"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "disabled": false
+            }
+          ],
+          "disabled": false,
+          "attributes": [
+            {
+              "attributes": [
+                {
+                  "name": "sourceFilePath",
+                  "value": {
+                    "type": "FILE",
+                    "expression": "file://$sResponseFilePath$"
+                  }
+                },
+                {
+                  "name": "waitTimeout",
+                  "value": {
+                    "type": "NUMBER",
+                    "number": "3"
+                  }
+                }
+              ],
+              "name": "condition",
+              "value": {
+                "type": "CONDITIONAL",
+                "conditionalName": "fileExists",
+                "packageName": "File"
+              }
+            }
+          ]
+        },
+        {
+          "uid": "502ea6d6-60e5-4431-8f8e-f84fceb0a87d",
+          "commandName": "step",
+          "packageName": "Step",
+          "children": [
+            {
+              "uid": "29b95bd3-4da0-46a7-a0d2-41df51004390",
+              "commandName": "Comment",
+              "packageName": "Comment",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "comment",
+                  "value": {
+                    "type": "STRING",
+                    "string": "HTTP Get request to download the the uploaded application Template "
+                  }
+                }
+              ]
+            },
+            {
+              "uid": "838409ee-7213-4dd8-849a-8baff82d132b",
+              "commandName": "if",
+              "packageName": "If",
+              "children": [
+                {
+                  "uid": "b1b8c90b-943e-47b5-a6ed-bfab3ee78d6f",
+                  "commandName": "deleteFiles",
+                  "packageName": "File",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "filePath",
+                      "value": {
+                        "type": "FILE",
+                        "expression": "file://$sDownApplicationPath$"
+                      }
+                    },
+                    {
+                      "name": "isParallelDelete",
+                      "value": {
+                        "type": "BOOLEAN",
+                        "boolean": false
+                      }
+                    },
+                    {
+                      "name": "isSize",
+                      "value": {
+                        "type": "BOOLEAN",
+                        "boolean": false
+                      }
+                    },
+                    {
+                      "name": "isDate",
+                      "value": {
+                        "type": "BOOLEAN",
+                        "boolean": false
+                      }
+                    }
+                  ]
+                }
+              ],
+              "branches": [],
+              "disabled": false,
+              "attributes": [
+                {
+                  "attributes": [
+                    {
+                      "name": "sourceFilePath",
+                      "value": {
+                        "type": "FILE",
+                        "expression": "file://$sDownApplicationPath$"
+                      }
+                    },
+                    {
+                      "name": "waitTimeout",
+                      "value": {
+                        "type": "NUMBER",
+                        "number": "0"
+                      }
+                    }
+                  ],
+                  "name": "condition",
+                  "value": {
+                    "type": "CONDITIONAL",
+                    "conditionalName": "fileExists",
+                    "packageName": "File"
+                  }
+                }
+              ]
+            },
+            {
+              "uid": "72c82e0b-3fb3-4883-83fe-f6d8d49294e4",
+              "commandName": "restGet",
+              "packageName": "Rest",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "uriOption",
+                  "value": {
+                    "type": "STRING",
+                    "string": "text"
+                  }
+                },
+                {
+                  "name": "uri",
+                  "value": {
+                    "type": "STRING",
+                    "expression": "https://api.digisigner.com/v1/documents/$sDocId$"
+                  }
+                },
+                {
+                  "name": "proxyType",
+                  "value": {
+                    "type": "STRING",
+                    "string": "SYSTEM"
+                  }
+                },
+                {
+                  "name": "authenticationMode",
+                  "value": {
+                    "type": "STRING",
+                    "string": "Basic"
+                  }
+                },
+                {
+                  "name": "basicUserName",
+                  "value": {
+                    "type": "CREDENTIAL",
+                    "expression": "$APIKey$"
+                  }
+                },
+                {
+                  "name": "basicPassword",
+                  "value": {
+                    "type": "STRING",
+                    "expression": "$UserName$"
+                  }
+                },
+                {
+                  "name": "customHeaders",
+                  "value": {
+                    "type": "LIST",
+                    "list": [
+                      {
+                        "type": "DICTIONARY",
+                        "dictionary": [
+                          {
+                            "key": "enabled",
+                            "value": {
+                              "type": "BOOLEAN",
+                              "boolean": true
+                            }
+                          },
+                          {
+                            "key": "name",
+                            "value": {
+                              "type": "STRING",
+                              "string": "Content-Type"
+                            }
+                          },
+                          {
+                            "key": "value",
+                            "value": {
+                              "type": "CREDENTIAL",
+                              "expression": "$ContentType$"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "captureFailureResponse",
+                  "value": {
+                    "type": "BOOLEAN",
+                    "boolean": true
+                  }
+                },
+                {
+                  "name": "allowInsecureConnection",
+                  "value": {
+                    "type": "BOOLEAN",
+                    "boolean": true
+                  }
+                },
+                {
+                  "name": "acceptCookies",
+                  "value": {
+                    "type": "BOOLEAN",
+                    "boolean": true
+                  }
+                },
+                {
+                  "name": "downloadFile",
+                  "value": {
+                    "type": "BOOLEAN",
+                    "boolean": true
+                  }
+                },
+                {
+                  "name": "downloadFileName",
+                  "value": {
+                    "type": "STRING",
+                    "expression": "$sDownApplicationPath$"
+                  }
+                },
+                {
+                  "name": "overwriteDownloadFile",
+                  "value": {
+                    "type": "BOOLEAN",
+                    "boolean": false
+                  }
+                },
+                {
+                  "name": "timeOut",
+                  "value": {
+                    "type": "NUMBER",
+                    "number": "60000"
+                  }
+                }
+              ],
+              "returnTo": {
+                "type": "DICTIONARY",
+                "dictionary": [
+                  {
+                    "key": "File",
+                    "value": {
+                      "type": "VARIABLE",
+                      "variableName": "FileNameTemplate"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "uid": "82a813c7-466f-4d55-9c5a-4a8922b75222",
+              "commandName": "delay",
+              "packageName": "Delay",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "delayType",
+                  "value": {
+                    "string": "REGULAR",
+                    "type": "STRING"
+                  }
+                },
+                {
+                  "name": "delayTime",
+                  "value": {
+                    "number": "50",
+                    "type": "NUMBER"
+                  }
+                },
+                {
+                  "name": "timeUnit",
+                  "value": {
+                    "string": "MILLISECONDS",
+                    "type": "STRING"
+                  }
+                }
+              ]
+            },
+            {
+              "uid": "2e63362f-ca74-43e7-8b79-6cb4749680b8",
+              "commandName": "if",
+              "packageName": "If",
+              "children": [
+                {
+                  "uid": "b3f9ae0b-d51c-4568-9b08-5a9f24a2dfb6",
+                  "commandName": "logToFile",
+                  "packageName": "LogToFile",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "filePath",
+                      "value": {
+                        "type": "FILE",
+                        "expression": "file:///C:/Users/USER/OneDrive/Documents/AA/CreditCardProcessing/Logs/$sCurrentDay$_SuccessLog.txt"
+                      }
+                    },
+                    {
+                      "name": "logContent",
+                      "value": {
+                        "type": "STRING",
+                        "string": "Verifies the uploaded application succesfully and downloaded it as  AppTemplate.pdf "
+                      }
+                    },
+                    {
+                      "name": "appendTimestamp",
+                      "value": {
+                        "type": "BOOLEAN",
+                        "boolean": true
+                      }
+                    },
+                    {
+                      "name": "logOption",
+                      "value": {
+                        "type": "STRING",
+                        "string": "APPEND_FILE"
+                      }
+                    },
+                    {
+                      "name": "encodingValue",
+                      "value": {
+                        "type": "STRING",
+                        "string": "ANSI"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "branches": [
+                {
+                  "uid": "aa2f5342-9ea4-4472-9cd6-36586b35c501",
+                  "commandName": "else",
+                  "packageName": "If",
+                  "children": [
+                    {
+                      "uid": "c8151ea6-0490-4f32-8bc0-a5dd73b6d682",
+                      "commandName": "throw",
+                      "packageName": "ErrorHandler",
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "message",
+                          "value": {
+                            "type": "STRING",
+                            "expression": "The uploaded file template is not downloaded succesfully at the location : $sDownApplicationPath$"
+                          }
+                        },
+                        {
+                          "name": "exceptionType",
+                          "value": {
+                            "type": "EXCEPTION",
+                            "exceptionName": "BotException",
+                            "packageName": "ErrorHandler"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "disabled": false
+                }
+              ],
+              "disabled": false,
+              "attributes": [
+                {
+                  "attributes": [
+                    {
+                      "name": "sourceFilePath",
+                      "value": {
+                        "type": "FILE",
+                        "expression": "file://$sDownApplicationPath$"
+                      }
+                    },
+                    {
+                      "name": "waitTimeout",
+                      "value": {
+                        "type": "NUMBER",
+                        "number": "3"
+                      }
+                    }
+                  ],
+                  "name": "condition",
+                  "value": {
+                    "type": "CONDITIONAL",
+                    "conditionalName": "fileExists",
+                    "packageName": "File"
+                  }
+                }
+              ]
+            },
+            {
+              "uid": "60af275b-88f0-4bae-a381-f464dde66d7b",
+              "commandName": "step",
+              "packageName": "Step",
+              "children": [
+                {
+                  "uid": "24602846-490d-4996-8720-c83960522569",
+                  "commandName": "Comment",
+                  "packageName": "Comment",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "comment",
+                      "value": {
+                        "type": "STRING",
+                        "string": "HTTP Post request to send the file for signing"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "uid": "e70e6f49-038b-46d7-bfc9-a78248cc935b",
+                  "commandName": "restPost",
+                  "packageName": "Rest",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "uriOption",
+                      "value": {
+                        "type": "STRING",
+                        "string": "text"
+                      }
+                    },
+                    {
+                      "name": "uri",
+                      "value": {
+                        "type": "STRING",
+                        "string": "https://api.digisigner.com/v1/signature_requests"
+                      }
+                    },
+                    {
+                      "name": "proxyType",
+                      "value": {
+                        "type": "STRING",
+                        "string": "SYSTEM"
+                      }
+                    },
+                    {
+                      "name": "authenticationMode",
+                      "value": {
+                        "type": "STRING",
+                        "string": "Basic"
+                      }
+                    },
+                    {
+                      "name": "basicUserName",
+                      "value": {
+                        "type": "CREDENTIAL",
+                        "expression": "$APIKey$"
+                      }
+                    },
+                    {
+                      "name": "basicPassword",
+                      "value": {
+                        "type": "STRING",
+                        "expression": "$UserName$"
+                      }
+                    },
+                    {
+                      "name": "headerContentType",
+                      "value": {
+                        "type": "STRING",
+                        "string": "application/json"
+                      }
+                    },
+                    {
+                      "name": "parameterOption",
+                      "value": {
+                        "type": "STRING",
+                        "string": "text"
+                      }
+                    },
+                    {
+                      "name": "jsonPostParameters",
+                      "value": {
+                        "type": "STRING",
+                        "string": "{\"documents\" : [ \n      {\"document_id\": \"{{document_id}}\", \n       \"subject\": \"Test Mail DocuSign\", \n       \"message\": \"My email message - DocuSign\",     \n       \"signers\": [ \n        {\"email\": \"{{email}}\", \n         \"fields\": [ \n          {\"page\": 0, \n           \"rectangle\": [0, 0, 200, 100], \n           \"type\": \"SIGNATURE\"    \n          }] \n        }] \n      }] \n    }'\n\n\n\n"
+                      }
+                    },
+                    {
+                      "name": "stringSubstitution",
+                      "value": {
+                        "type": "LIST",
+                        "list": [
+                          {
+                            "type": "DICTIONARY",
+                            "dictionary": [
+                              {
+                                "key": "name",
+                                "value": {
+                                  "type": "STRING",
+                                  "string": "document_id"
+                                }
+                              },
+                              {
+                                "key": "value",
+                                "value": {
+                                  "type": "STRING",
+                                  "expression": "$sDocId$"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "DICTIONARY",
+                            "dictionary": [
+                              {
+                                "key": "name",
+                                "value": {
+                                  "type": "STRING",
+                                  "string": "email"
+                                }
+                              },
+                              {
+                                "key": "value",
+                                "value": {
+                                  "type": "STRING",
+                                  "expression": "$sToEmailAddress$"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "name": "captureFailureResponse",
+                      "value": {
+                        "type": "BOOLEAN",
+                        "boolean": true
+                      }
+                    },
+                    {
+                      "name": "allowInsecureConnection",
+                      "value": {
+                        "type": "BOOLEAN",
+                        "boolean": true
+                      }
+                    },
+                    {
+                      "name": "acceptCookies",
+                      "value": {
+                        "type": "BOOLEAN",
+                        "boolean": true
+                      }
+                    },
+                    {
+                      "name": "timeOut",
+                      "value": {
+                        "type": "NUMBER",
+                        "number": "60000"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "file"
+                  }
+                },
+                {
+                  "uid": "49822c76-1e13-4065-aa24-719e3bff51af",
+                  "commandName": "StartSession",
+                  "packageName": "Json",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "inputType",
+                      "value": {
+                        "type": "STRING",
+                        "string": "text"
+                      }
+                    },
+                    {
+                      "name": "data",
+                      "value": {
+                        "type": "STRING",
+                        "expression": "$file{Body}$"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "SESSION",
+                    "sessionName": {
+                      "type": "STRING",
+                      "string": "Default"
+                    },
+                    "sessionTarget": "LOCAL"
+                  }
+                },
+                {
+                  "uid": "196bebd2-4c3e-4b23-a209-3dbe95e73c7e",
+                  "commandName": "GetNodeValue",
+                  "packageName": "Json",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "nodePath",
+                      "value": {
+                        "type": "STRING",
+                        "string": "signature_request_id"
+                      }
+                    },
+                    {
+                      "name": "session",
+                      "value": {
+                        "type": "SESSION",
+                        "sessionName": {
+                          "type": "STRING",
+                          "string": "Default"
+                        }
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "signature_request_id"
+                  }
+                },
+                {
+                  "uid": "526bbd9b-22bd-49b5-a50a-8fd574ff0b0f",
+                  "commandName": "GetNodeValue",
+                  "packageName": "Json",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "nodePath",
+                      "value": {
+                        "type": "STRING",
+                        "string": "send_emails"
+                      }
+                    },
+                    {
+                      "name": "session",
+                      "value": {
+                        "type": "SESSION",
+                        "sessionName": {
+                          "type": "STRING",
+                          "string": "Default"
+                        }
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "send_emails"
+                  }
+                },
+                {
+                  "uid": "3f70b6b6-505c-4035-8552-83aaca080af1",
+                  "commandName": "EndSession",
+                  "packageName": "Json",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "session",
+                      "value": {
+                        "sessionName": {
+                          "string": "Default",
+                          "type": "STRING"
+                        },
+                        "type": "SESSION"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "uid": "c468a79a-3fad-40c4-bdc2-7a1f5faf9de9",
+                  "commandName": "if",
+                  "packageName": "If",
+                  "children": [
+                    {
+                      "uid": "d2c5ad13-e886-490d-8bee-64621f5eb550",
+                      "commandName": "logToFile",
+                      "packageName": "LogToFile",
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "filePath",
+                          "value": {
+                            "type": "FILE",
+                            "expression": "file:///C:/Users/USER/OneDrive/Documents/AA/CreditCardProcessing/Logs/$sCurrentDay$_SuccessLog.txt"
+                          }
+                        },
+                        {
+                          "name": "logContent",
+                          "value": {
+                            "type": "STRING",
+                            "string": "Signature request id is received as response parameter when calling the \nGet Signature Request Status\n "
+                          }
+                        },
+                        {
+                          "name": "appendTimestamp",
+                          "value": {
+                            "type": "BOOLEAN",
+                            "boolean": true
+                          }
+                        },
+                        {
+                          "name": "logOption",
+                          "value": {
+                            "type": "STRING",
+                            "string": "APPEND_FILE"
+                          }
+                        },
+                        {
+                          "name": "encodingValue",
+                          "value": {
+                            "type": "STRING",
+                            "string": "ANSI"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "branches": [
+                    {
+                      "uid": "d2204045-1ef0-4a53-b76b-6c703b8bb5c5",
+                      "commandName": "else",
+                      "packageName": "If",
+                      "children": [
+                        {
+                          "uid": "05efe772-5f66-48e2-a90b-6fb7fbb050a0",
+                          "commandName": "throw",
+                          "packageName": "ErrorHandler",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "message",
+                              "value": {
+                                "type": "STRING",
+                                "string": "The Resonse Message is not correct as the required Signature Id is missing"
+                              }
+                            },
+                            {
+                              "name": "exceptionType",
+                              "value": {
+                                "type": "EXCEPTION",
+                                "exceptionName": "BotException",
+                                "packageName": "ErrorHandler"
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "disabled": false
+                    }
+                  ],
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "attributes": [
+                        {
+                          "name": "variable",
+                          "value": {
+                            "type": "STRING",
+                            "expression": "$signature_request_id$"
+                          }
+                        },
+                        {
+                          "name": "operator",
+                          "value": {
+                            "type": "STRING",
+                            "string": "NEQ"
+                          }
+                        },
+                        {
+                          "name": "value",
+                          "value": {
+                            "type": "STRING",
+                            "string": ""
+                          }
+                        },
+                        {
+                          "name": "matchCase",
+                          "value": {
+                            "type": "BOOLEAN",
+                            "boolean": false
+                          }
+                        },
+                        {
+                          "name": "isIgnoreCarriage",
+                          "value": {
+                            "type": "BOOLEAN",
+                            "boolean": false
+                          }
+                        }
+                      ],
+                      "name": "condition",
+                      "value": {
+                        "type": "CONDITIONAL",
+                        "conditionalName": "stringVariable",
+                        "packageName": "String"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "uid": "2be0f748-a717-4771-afc0-322925471b21",
+                  "commandName": "if",
+                  "packageName": "If",
+                  "children": [
+                    {
+                      "uid": "449e49f4-03a5-4cbb-816e-ef754fb92d2d",
+                      "commandName": "logToFile",
+                      "packageName": "LogToFile",
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "filePath",
+                          "value": {
+                            "type": "FILE",
+                            "expression": "file:///C:/Users/USER/OneDrive/Documents/AA/CreditCardProcessing/Logs/$sCurrentDay$_SuccessLog.txt"
+                          }
+                        },
+                        {
+                          "name": "logContent",
+                          "value": {
+                            "type": "STRING",
+                            "string": "Email has been sent succesfully\n "
+                          }
+                        },
+                        {
+                          "name": "appendTimestamp",
+                          "value": {
+                            "type": "BOOLEAN",
+                            "boolean": true
+                          }
+                        },
+                        {
+                          "name": "logOption",
+                          "value": {
+                            "type": "STRING",
+                            "string": "APPEND_FILE"
+                          }
+                        },
+                        {
+                          "name": "encodingValue",
+                          "value": {
+                            "type": "STRING",
+                            "string": "ANSI"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "branches": [
+                    {
+                      "uid": "19fc5120-4a2d-4b67-869e-5856e0aae4f6",
+                      "commandName": "else",
+                      "packageName": "If",
+                      "children": [
+                        {
+                          "uid": "aa2f4439-4b9b-4083-94ac-b3b7ac18fe46",
+                          "commandName": "throw",
+                          "packageName": "ErrorHandler",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "message",
+                              "value": {
+                                "type": "STRING",
+                                "string": "The Email to client has not been send "
+                              }
+                            },
+                            {
+                              "name": "exceptionType",
+                              "value": {
+                                "type": "EXCEPTION",
+                                "exceptionName": "BotException",
+                                "packageName": "ErrorHandler"
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "disabled": false
+                    }
+                  ],
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "attributes": [
+                        {
+                          "name": "variable",
+                          "value": {
+                            "type": "STRING",
+                            "expression": "$send_emails$"
+                          }
+                        },
+                        {
+                          "name": "operator",
+                          "value": {
+                            "type": "STRING",
+                            "string": "INCLUDE"
+                          }
+                        },
+                        {
+                          "name": "value",
+                          "value": {
+                            "type": "STRING",
+                            "string": "true"
+                          }
+                        },
+                        {
+                          "name": "matchCase",
+                          "value": {
+                            "type": "BOOLEAN",
+                            "boolean": false
+                          }
+                        },
+                        {
+                          "name": "isIgnoreCarriage",
+                          "value": {
+                            "type": "BOOLEAN",
+                            "boolean": false
+                          }
+                        }
+                      ],
+                      "name": "condition",
+                      "value": {
+                        "type": "CONDITIONAL",
+                        "conditionalName": "stringVariable",
+                        "packageName": "String"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "title",
+                  "value": {
+                    "type": "STRING",
+                    "string": "Send the Dcument for Docusign through API Call"
+                  }
+                }
+              ]
+            }
+          ],
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "title",
+              "value": {
+                "type": "STRING",
+                "string": "Call File Download API request to check whether the uploaded file is succesful"
+              }
+            }
+          ]
+        }
+      ],
+      "branches": [
+        {
+          "uid": "40dbe6a7-1f3b-4c07-a505-5e5ab44a6755",
+          "commandName": "catch",
+          "packageName": "ErrorHandler",
+          "children": [
+            {
+              "uid": "f83e7f29-8e4c-4f20-b997-937cad7eb15d",
+              "commandName": "logVariablesToFile",
+              "packageName": "LogToFile",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "filePath",
+                  "value": {
+                    "type": "FILE",
+                    "expression": "file:///C:/Users/USER/OneDrive/Documents/AA/CreditCardProcessing/Logs/$sCurrentDay$_ErrorLogs.txt"
+                  }
+                },
+                {
+                  "name": "logOption",
+                  "value": {
+                    "type": "STRING",
+                    "string": "APPEND_FILE"
+                  }
+                },
+                {
+                  "name": "appendTimestamp",
+                  "value": {
+                    "type": "BOOLEAN",
+                    "boolean": true
+                  }
+                },
+                {
+                  "name": "variables",
+                  "value": {
+                    "type": "VARIABLEMAP",
+                    "variableMapNames": [
+                      "samplenumber",
+                      "samplestring",
+                      "sUploadedDocId",
+                      "sApplicationPath",
+                      "errormessage",
+                      "errorlinenumber",
+                      "sApplicationFilePath",
+                      "filenametemplate",
+                      "sBatchFilePath",
+                      "sDocId",
+                      "sDownApplicationPath",
+                      "sResponseFilePath",
+                      "username",
+                      "signature_request_id"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "uid": "6e5499f6-cc73-4858-a2bb-ce81745ce0b9",
+              "commandName": "logToFile",
+              "packageName": "LogToFile",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "filePath",
+                  "value": {
+                    "type": "FILE",
+                    "expression": "file:///C:/Users/USER/OneDrive/Documents/AA/CreditCardProcessing/Logs/$sCurrentDay$_ErrorLogs.txt"
+                  }
+                },
+                {
+                  "name": "logContent",
+                  "value": {
+                    "type": "STRING",
+                    "string": "Application Upload to Digisiner server through Curl Request - Exceptions"
+                  }
+                },
+                {
+                  "name": "appendTimestamp",
+                  "value": {
+                    "type": "BOOLEAN",
+                    "boolean": true
+                  }
+                },
+                {
+                  "name": "logOption",
+                  "value": {
+                    "type": "STRING",
+                    "string": "APPEND_FILE"
+                  }
+                },
+                {
+                  "name": "encodingValue",
+                  "value": {
+                    "type": "STRING",
+                    "string": "ANSI"
+                  }
+                }
+              ]
+            }
+          ],
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "exceptionType",
+              "value": {
+                "type": "EXCEPTION",
+                "exceptionName": "BotException",
+                "packageName": "ErrorHandler"
+              }
+            },
+            {
+              "name": "continueOnError",
+              "value": {
+                "type": "BOOLEAN",
+                "boolean": false
+              }
+            }
+          ],
+          "returns": {
+            "errorMessage": {
+              "type": "VARIABLE",
+              "variableName": "ErrorMessage"
+            },
+            "errorLineNumber": {
+              "type": "VARIABLE",
+              "variableName": "ErrorLineNumber"
+            }
+          }
+        },
+        {
+          "uid": "ceff2aa2-236e-4415-ac43-fcab37d03e49",
+          "commandName": "finally",
+          "packageName": "ErrorHandler",
+          "children": [
+            {
+              "uid": "7081a09d-a3bc-4cd4-88c9-906e539ed097",
+              "commandName": "if",
+              "packageName": "If",
+              "children": [
+                {
+                  "uid": "c5d914e2-f2a7-4ac5-88c0-f78e40d0812e",
+                  "commandName": "logToFile",
+                  "packageName": "LogToFile",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "filePath",
+                      "value": {
+                        "type": "FILE",
+                        "expression": "file:///C:/Users/USER/OneDrive/Documents/AA/CreditCardProcessing/Logs/$sCurrentDay$_SuccessLog.txt"
+                      }
+                    },
+                    {
+                      "name": "logContent",
+                      "value": {
+                        "type": "STRING",
+                        "string": "Work flow has been executed succesfully"
+                      }
+                    },
+                    {
+                      "name": "appendTimestamp",
+                      "value": {
+                        "type": "BOOLEAN",
+                        "boolean": true
+                      }
+                    },
+                    {
+                      "name": "logOption",
+                      "value": {
+                        "type": "STRING",
+                        "string": "APPEND_FILE"
+                      }
+                    },
+                    {
+                      "name": "encodingValue",
+                      "value": {
+                        "type": "STRING",
+                        "string": "ANSI"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "branches": [],
+              "disabled": false,
+              "attributes": [
+                {
+                  "attributes": [
+                    {
+                      "name": "variable",
+                      "value": {
+                        "type": "NUMBER",
+                        "expression": "$ErrorMessage.String:length$"
+                      }
+                    },
+                    {
+                      "name": "operator",
+                      "value": {
+                        "type": "STRING",
+                        "string": "EQ"
+                      }
+                    },
+                    {
+                      "name": "value",
+                      "value": {
+                        "type": "NUMBER",
+                        "number": "0"
+                      }
+                    }
+                  ],
+                  "operatorAttribute": {
+                    "operator": "AND",
+                    "attributes": [
+                      {
+                        "name": "variable",
+                        "value": {
+                          "type": "NUMBER",
+                          "expression": "$ErrorLineNumber$"
+                        }
+                      },
+                      {
+                        "name": "operator",
+                        "value": {
+                          "type": "STRING",
+                          "string": "EQ"
+                        }
+                      },
+                      {
+                        "name": "value",
+                        "value": {
+                          "type": "NUMBER",
+                          "number": "0"
+                        }
+                      }
+                    ],
+                    "value": {
+                      "type": "CONDITIONAL",
+                      "conditionalName": "numberVariable",
+                      "packageName": "Number"
+                    }
+                  },
+                  "name": "condition",
+                  "value": {
+                    "type": "CONDITIONAL",
+                    "conditionalName": "numberVariable",
+                    "packageName": "Number"
+                  }
+                }
+              ]
+            }
+          ],
+          "disabled": false
+        }
+      ],
+      "disabled": false
+    }
+  ],
+  "variables": [
+    {
+      "type": "NUMBER",
+      "subtype": "UNDEFINED",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "name": "SampleNumber"
+    },
+    {
+      "type": "STRING",
+      "subtype": "UNDEFINED",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "name": "SampleString"
+    },
+    {
+      "name": "sUploadedDocId",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "DT_AppPath",
+      "description": "",
+      "type": "TABLE",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "TABLE",
+        "table": {
+          "schema": [
+            {
+              "type": "STRING"
+            }
+          ],
+          "rows": [
+            {
+              "values": [
+                {
+                  "type": "STRING",
+                  "string": ""
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "sApplicationPath",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": true,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": "C:\\Users\\USER\\OneDrive\\Documents\\AA\\CreditCardProcessing\\Template\\CreditCardApplication_1017.pdf"
+      }
+    },
+    {
+      "name": "ErrorMessage",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "ErrorLineNumber",
+      "description": "",
+      "type": "NUMBER",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "NUMBER",
+        "number": "0"
+      }
+    },
+    {
+      "name": "sApplicationFilePath",
+      "description": "",
+      "type": "STRING",
+      "readOnly": true,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": "C:\\Users\\USER\\OneDrive\\Documents\\AA\\CreditCardProcessing\\BatchFile\\ApplicationPath.txt"
+      }
+    },
+    {
+      "name": "sBatchFilePath",
+      "description": "",
+      "type": "STRING",
+      "readOnly": true,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": " C:\\Users\\USER\\OneDrive\\Documents\\AA\\CreditCardProcessing\\BatchFile\\APICall.bat"
+      }
+    },
+    {
+      "name": "sResponseFilePath",
+      "description": "",
+      "type": "STRING",
+      "readOnly": true,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": "C:\\Users\\USER\\OneDrive\\Documents\\AA\\CreditCardProcessing\\BatchFile\\Responsefile.txt"
+      }
+    },
+    {
+      "name": "sDocId",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "UserName",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": "d112794a-dddc-48f1-bf9f-36d7261218af"
+      }
+    },
+    {
+      "name": "APIKey",
+      "description": "",
+      "type": "CREDENTIAL",
+      "readOnly": true,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": "d112794a-dddc-48f1-bf9f-36d7261218af"
+      }
+    },
+    {
+      "name": "ContentType",
+      "description": "",
+      "type": "CREDENTIAL",
+      "readOnly": true,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": "application/json"
+      }
+    },
+    {
+      "name": "sDownApplicationPath",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": "C:\\Users\\USER\\OneDrive\\Documents\\AA\\CreditCardProcessing\\Downloads_Application\\AppTemplate.pdf"
+      }
+    },
+    {
+      "name": "FileNameTemplate",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "file",
+      "description": "",
+      "type": "DICTIONARY",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "subtype": "STRING",
+      "defaultValue": {
+        "type": "DICTIONARY",
+        "dictionary": []
+      }
+    },
+    {
+      "name": "sToEmailAddress",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": true,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "signature_request_id",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "send_emails",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sCurrentDay",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sCustomerName",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sAddress",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sCity",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sState",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sZip",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sMaritalStatus",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sDateofBirth",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sPhoneNumber",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sEmailId",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sEmploymentStatus",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sEmployerName",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sMonthlyIncome",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sMonthlyPayment",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sTypeofCard",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "Match",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    }
+  ],
+  "packages": [
+    {
+      "name": "Comment",
+      "version": "2.17.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "DataTable",
+      "version": "4.15.2",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Datetime",
+      "version": "2.16.1",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Delay",
+      "version": "3.10.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "ErrorHandler",
+      "version": "2.13.0-20241115-120032",
+      "settingsAttributes": []
+    },
+    {
+      "name": "File",
+      "version": "6.13.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "If",
+      "version": "3.8.0-20241115-115929",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Json",
+      "version": "1.9.1",
+      "settingsAttributes": []
+    },
+    {
+      "name": "LogToFile",
+      "version": "3.10.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Number",
+      "version": "3.10.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Rest",
+      "version": "3.24.1",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Step",
+      "version": "2.7.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "String",
+      "version": "5.11.3",
+      "settingsAttributes": []
+    },
+    {
+      "name": "System",
+      "version": "3.16.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "TextFile",
+      "version": "1.8.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "VBScript",
+      "version": "2.21.1",
+      "settingsAttributes": []
+    }
+  ],
+  "properties": {
+    "botCodeVersion": "7",
+    "improvedNumberSupport": true,
+    "timeout": "0s",
+    "automationPriority": "PRIORITY_MEDIUM",
+    "runInChildWindow": false,
+    "runInChildWindowMode": "DESKTOP"
+  },
+  "workItemTemplateName": null
+}

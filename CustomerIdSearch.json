@@ -1,0 +1,2362 @@
+{
+  "triggers": [],
+  "nodes": [
+    {
+      "uid": "2678e335-9f95-43e4-95fb-92beedd938b8",
+      "commandName": "try",
+      "packageName": "ErrorHandler",
+      "children": [
+        {
+          "uid": "0092424e-7723-4ceb-865f-20cd77f37f12",
+          "commandName": "toString",
+          "packageName": "Datetime",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "source",
+              "value": {
+                "type": "DATETIME",
+                "expression": "$System:Date$"
+              }
+            },
+            {
+              "name": "selectPattern",
+              "value": {
+                "type": "STRING",
+                "string": "PREBUILT"
+              }
+            },
+            {
+              "name": "preBuiltPattern",
+              "value": {
+                "type": "STRING",
+                "string": "ISO_LOCAL_DATE"
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "sCurrentDay"
+          }
+        },
+        {
+          "uid": "04030b32-502d-4fa9-bc12-c4bbadb4ffd8",
+          "commandName": "OpenSpreadsheet",
+          "packageName": "Excel",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "filePath",
+              "value": {
+                "type": "FILE",
+                "expression": "file://$excelFilePath$"
+              }
+            },
+            {
+              "name": "containsHeader",
+              "value": {
+                "type": "BOOLEAN",
+                "boolean": true
+              }
+            },
+            {
+              "name": "isSpecificSheet",
+              "value": {
+                "type": "BOOLEAN",
+                "boolean": true
+              }
+            },
+            {
+              "name": "sheetName",
+              "value": {
+                "type": "STRING",
+                "string": "Sheet1"
+              }
+            },
+            {
+              "name": "fileAccessMode",
+              "value": {
+                "type": "STRING",
+                "string": "EDIT"
+              }
+            },
+            {
+              "name": "isSecure",
+              "value": {
+                "type": "BOOLEAN",
+                "boolean": false
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "CardData"
+          }
+        },
+        {
+          "uid": "0b14250d-e2e8-452c-a44a-87c0502fc8a5",
+          "commandName": "loop.commands.start",
+          "packageName": "Loop",
+          "children": [
+            {
+              "uid": "7d3da638-8db3-4cf3-a592-698fab2ffcfe",
+              "commandName": "if",
+              "packageName": "If",
+              "children": [
+                {
+                  "uid": "739aa504-b2ee-411b-a392-e3f5774884e7",
+                  "commandName": "assign",
+                  "packageName": "String",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "sourceString",
+                      "value": {
+                        "type": "STRING",
+                        "string": "Success"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "Match"
+                  }
+                },
+                {
+                  "uid": "3cbb7b71-18e2-4bba-8dc9-d85f2cd387ac",
+                  "commandName": "assign",
+                  "packageName": "String",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "sourceString",
+                      "value": {
+                        "type": "STRING",
+                        "expression": "$ExcelRow{\"Customer Name\"}$"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "sCustomerName"
+                  }
+                },
+                {
+                  "uid": "8e548cda-f52c-436c-a14a-c21818602632",
+                  "commandName": "assign",
+                  "packageName": "String",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "sourceString",
+                      "value": {
+                        "type": "STRING",
+                        "expression": "$ExcelRow{Address}$"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "sAddress"
+                  }
+                },
+                {
+                  "uid": "dee278f3-e67e-4c7f-b79e-04bef5e7bc0b",
+                  "commandName": "assign",
+                  "packageName": "String",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "sourceString",
+                      "value": {
+                        "type": "STRING",
+                        "expression": "$ExcelRow{City}$"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "sCity"
+                  }
+                },
+                {
+                  "uid": "817677ee-6658-4d8c-83cc-4fe494f29dfc",
+                  "commandName": "assign",
+                  "packageName": "String",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "sourceString",
+                      "value": {
+                        "type": "STRING",
+                        "expression": "$ExcelRow{State}$"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "sState"
+                  }
+                },
+                {
+                  "uid": "00c06d36-d532-4895-af5a-a9be42dd8624",
+                  "commandName": "assign",
+                  "packageName": "String",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "sourceString",
+                      "value": {
+                        "type": "STRING",
+                        "expression": "$ExcelRow{Zip}$"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "sZip"
+                  }
+                },
+                {
+                  "uid": "fc10747b-325a-4a47-9e06-45dbd078eb74",
+                  "commandName": "assign",
+                  "packageName": "String",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "sourceString",
+                      "value": {
+                        "type": "STRING",
+                        "expression": "$ExcelRow{\"Marital Status\"}$"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "sMaritalStatus"
+                  }
+                },
+                {
+                  "uid": "08e05389-5b30-45df-9be4-a61c769ee643",
+                  "commandName": "assign",
+                  "packageName": "String",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "sourceString",
+                      "value": {
+                        "type": "STRING",
+                        "expression": "$ExcelRow{\"Date of Birth\"}$"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "sDateofBirth"
+                  }
+                },
+                {
+                  "uid": "527834c8-a260-46ac-98e5-7a62324d5e4b",
+                  "commandName": "assign",
+                  "packageName": "String",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "sourceString",
+                      "value": {
+                        "type": "STRING",
+                        "expression": "$ExcelRow{\"Phone Number\"}$"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "sPhoneNumber"
+                  }
+                },
+                {
+                  "uid": "2b555d9a-bd9a-4974-a5a8-9bdd0be9ac32",
+                  "commandName": "assign",
+                  "packageName": "String",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "sourceString",
+                      "value": {
+                        "type": "STRING",
+                        "expression": "$ExcelRow{\"Email Id\"}$"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "sEmailId"
+                  }
+                },
+                {
+                  "uid": "879a15d6-9f63-4cf8-b0ba-2a898d4f8b7d",
+                  "commandName": "assign",
+                  "packageName": "String",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "sourceString",
+                      "value": {
+                        "type": "STRING",
+                        "expression": "$ExcelRow{\"Employment Status\"}$"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "sEmploymentStatus"
+                  }
+                },
+                {
+                  "uid": "c89408e0-23f6-4b61-aa39-f629c16de690",
+                  "commandName": "assign",
+                  "packageName": "String",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "sourceString",
+                      "value": {
+                        "type": "STRING",
+                        "expression": "$ExcelRow{\"Employer Name\"}$"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "sEmployerName"
+                  }
+                },
+                {
+                  "uid": "dd5155bc-45a8-4c7a-8bf3-d5f8b00b549d",
+                  "commandName": "assign",
+                  "packageName": "String",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "sourceString",
+                      "value": {
+                        "type": "STRING",
+                        "expression": "$ExcelRow{\"Monthly Income\"}$"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "sMonthlyIncome"
+                  }
+                },
+                {
+                  "uid": "c0bed4c3-d309-4f4f-a8ef-22670fb2cf60",
+                  "commandName": "assign",
+                  "packageName": "String",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "sourceString",
+                      "value": {
+                        "type": "STRING",
+                        "expression": "$ExcelRow{\"Monthly Payment\"}$"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "sMonthlyPayment"
+                  }
+                },
+                {
+                  "uid": "5e40f2d1-d061-44d3-9b99-ae7867c80752",
+                  "commandName": "assign",
+                  "packageName": "String",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "sourceString",
+                      "value": {
+                        "type": "STRING",
+                        "expression": "$ExcelRow{\"Type of Card\"}$"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "sTypeofCard"
+                  }
+                },
+                {
+                  "uid": "2bcae834-4b6f-4f58-ad39-b614cf777686",
+                  "commandName": "step",
+                  "packageName": "Step",
+                  "children": [
+                    {
+                      "uid": "013a610f-5f11-4c5b-8879-ecff5dbae89f",
+                      "commandName": "copyFiles",
+                      "packageName": "File",
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "sourceFilePath",
+                          "value": {
+                            "type": "FILE",
+                            "string": "file:///C:/Users/USER/OneDrive/Documents/AA/CreditCardProcessing/CreditCardApplication_Template.docx"
+                          }
+                        },
+                        {
+                          "name": "destinationPath",
+                          "value": {
+                            "type": "STRING",
+                            "string": "C:\\Users\\USER\\OneDrive\\Documents\\AA\\CreditCardProcessing\\Template\\"
+                          }
+                        },
+                        {
+                          "name": "isOverwrite",
+                          "value": {
+                            "type": "BOOLEAN",
+                            "boolean": false
+                          }
+                        },
+                        {
+                          "name": "isParallel",
+                          "value": {
+                            "type": "BOOLEAN",
+                            "boolean": false
+                          }
+                        },
+                        {
+                          "name": "isSize",
+                          "value": {
+                            "type": "BOOLEAN",
+                            "boolean": false
+                          }
+                        },
+                        {
+                          "name": "isDate",
+                          "value": {
+                            "type": "BOOLEAN",
+                            "boolean": false
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "uid": "b43c5113-9b83-4900-b42a-0a9b9900da3e",
+                      "commandName": "renameFiles",
+                      "packageName": "File",
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "filePath",
+                          "value": {
+                            "type": "FILE",
+                            "expression": "file://$TemplateFilePath$"
+                          }
+                        },
+                        {
+                          "name": "newFileName",
+                          "value": {
+                            "type": "STRING",
+                            "expression": "C:\\Users\\USER\\OneDrive\\Documents\\AA\\CreditCardProcessing\\Template\\CreditCardApplication_$sCustomerID$.docx"
+                          }
+                        },
+                        {
+                          "name": "isSize",
+                          "value": {
+                            "type": "BOOLEAN",
+                            "boolean": false
+                          }
+                        },
+                        {
+                          "name": "isDate",
+                          "value": {
+                            "type": "BOOLEAN",
+                            "boolean": false
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "uid": "823527a6-9ef3-4d44-9fd8-7f0d01dac987",
+                      "commandName": "getPath",
+                      "packageName": "File",
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "sourceFile",
+                          "value": {
+                            "type": "FILE",
+                            "expression": "file:///C:/Users/USER/OneDrive/Documents/AA/CreditCardProcessing/Template/CreditCardApplication_$sCustomerID$.docx"
+                          }
+                        }
+                      ],
+                      "returnTo": {
+                        "type": "VARIABLE",
+                        "variableName": "WordFilePathRenamed"
+                      }
+                    },
+                    {
+                      "uid": "b5c9623c-fa63-44e6-a0ae-920f84e7796b",
+                      "commandName": "ReplaceText",
+                      "packageName": "MSWordPackage",
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "filePath",
+                          "value": {
+                            "type": "FILE",
+                            "expression": "file://$WordFilePathRenamed$"
+                          }
+                        },
+                        {
+                          "name": "replaceText",
+                          "value": {
+                            "type": "STRING",
+                            "string": "AA-DATE"
+                          }
+                        },
+                        {
+                          "name": "newText",
+                          "value": {
+                            "type": "STRING",
+                            "expression": "$sCurrentDay$"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "uid": "90521dcd-d79a-4350-80c9-7be8259e0f4c",
+                      "commandName": "ReplaceText",
+                      "packageName": "MSWordPackage",
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "filePath",
+                          "value": {
+                            "type": "FILE",
+                            "expression": "file://$WordFilePathRenamed$"
+                          }
+                        },
+                        {
+                          "name": "replaceText",
+                          "value": {
+                            "type": "STRING",
+                            "string": "AA-CUSTOMERNAME"
+                          }
+                        },
+                        {
+                          "name": "newText",
+                          "value": {
+                            "type": "STRING",
+                            "expression": "$sCustomerName$"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "uid": "04154f21-77ea-469c-a41f-d0be6de098ff",
+                      "commandName": "ReplaceText",
+                      "packageName": "MSWordPackage",
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "filePath",
+                          "value": {
+                            "type": "FILE",
+                            "expression": "file://$WordFilePathRenamed$"
+                          }
+                        },
+                        {
+                          "name": "replaceText",
+                          "value": {
+                            "type": "STRING",
+                            "string": "AA-ADDRESS"
+                          }
+                        },
+                        {
+                          "name": "newText",
+                          "value": {
+                            "type": "STRING",
+                            "expression": "$sAddress$"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "uid": "f6d45507-a01b-41f8-9322-80c694b91e84",
+                      "commandName": "ReplaceText",
+                      "packageName": "MSWordPackage",
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "filePath",
+                          "value": {
+                            "type": "FILE",
+                            "expression": "file://$WordFilePathRenamed$"
+                          }
+                        },
+                        {
+                          "name": "replaceText",
+                          "value": {
+                            "type": "STRING",
+                            "string": "AA-CITY"
+                          }
+                        },
+                        {
+                          "name": "newText",
+                          "value": {
+                            "type": "STRING",
+                            "expression": "$sCity$"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "uid": "d2320113-9be5-4b12-af5d-baf74e8c7a9b",
+                      "commandName": "ReplaceText",
+                      "packageName": "MSWordPackage",
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "filePath",
+                          "value": {
+                            "type": "FILE",
+                            "expression": "file://$WordFilePathRenamed$"
+                          }
+                        },
+                        {
+                          "name": "replaceText",
+                          "value": {
+                            "type": "STRING",
+                            "string": "AA-CITY"
+                          }
+                        },
+                        {
+                          "name": "newText",
+                          "value": {
+                            "type": "STRING",
+                            "expression": "$sCity$"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "uid": "10908538-f49e-4cb0-b277-9222455a3809",
+                      "commandName": "ReplaceText",
+                      "packageName": "MSWordPackage",
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "filePath",
+                          "value": {
+                            "type": "FILE",
+                            "expression": "file://$WordFilePathRenamed$"
+                          }
+                        },
+                        {
+                          "name": "replaceText",
+                          "value": {
+                            "type": "STRING",
+                            "string": "AA-STATE"
+                          }
+                        },
+                        {
+                          "name": "newText",
+                          "value": {
+                            "type": "STRING",
+                            "expression": "$sState$"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "uid": "a9452c75-a3e6-41cd-893c-29a71dce8412",
+                      "commandName": "ReplaceText",
+                      "packageName": "MSWordPackage",
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "filePath",
+                          "value": {
+                            "type": "FILE",
+                            "expression": "file://$WordFilePathRenamed$"
+                          }
+                        },
+                        {
+                          "name": "replaceText",
+                          "value": {
+                            "type": "STRING",
+                            "string": "AA-ZIP"
+                          }
+                        },
+                        {
+                          "name": "newText",
+                          "value": {
+                            "type": "STRING",
+                            "expression": "$sZip$"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "uid": "421b259a-68d4-4192-9e98-23042d822492",
+                      "commandName": "ReplaceText",
+                      "packageName": "MSWordPackage",
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "filePath",
+                          "value": {
+                            "type": "FILE",
+                            "expression": "file://$WordFilePathRenamed$"
+                          }
+                        },
+                        {
+                          "name": "replaceText",
+                          "value": {
+                            "type": "STRING",
+                            "string": "AA-MARITALSTATUS"
+                          }
+                        },
+                        {
+                          "name": "newText",
+                          "value": {
+                            "type": "STRING",
+                            "expression": "$sMaritalStatus$"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "uid": "b20e6459-ed3d-424b-a6e6-ab5dfec9b3b2",
+                      "commandName": "ReplaceText",
+                      "packageName": "MSWordPackage",
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "filePath",
+                          "value": {
+                            "type": "FILE",
+                            "expression": "file://$WordFilePathRenamed$"
+                          }
+                        },
+                        {
+                          "name": "replaceText",
+                          "value": {
+                            "type": "STRING",
+                            "string": "AA-DOB"
+                          }
+                        },
+                        {
+                          "name": "newText",
+                          "value": {
+                            "type": "STRING",
+                            "expression": "$sDateofBirth$"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "uid": "8106327d-4639-402e-8cf7-e288c9a372cd",
+                      "commandName": "ReplaceText",
+                      "packageName": "MSWordPackage",
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "filePath",
+                          "value": {
+                            "type": "FILE",
+                            "expression": "file://$WordFilePathRenamed$"
+                          }
+                        },
+                        {
+                          "name": "replaceText",
+                          "value": {
+                            "type": "STRING",
+                            "string": "AA-PHONENUMBER"
+                          }
+                        },
+                        {
+                          "name": "newText",
+                          "value": {
+                            "type": "STRING",
+                            "expression": "$sPhoneNumber$"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "uid": "d64c016a-a471-48c7-adfd-eef81cb890c1",
+                      "commandName": "ReplaceText",
+                      "packageName": "MSWordPackage",
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "filePath",
+                          "value": {
+                            "type": "FILE",
+                            "expression": "file://$WordFilePathRenamed$"
+                          }
+                        },
+                        {
+                          "name": "replaceText",
+                          "value": {
+                            "type": "STRING",
+                            "string": "AA-EMAIL"
+                          }
+                        },
+                        {
+                          "name": "newText",
+                          "value": {
+                            "type": "STRING",
+                            "expression": "$sEmailId$"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "uid": "8954338f-a9ce-491e-bbae-10658c057f29",
+                      "commandName": "ReplaceText",
+                      "packageName": "MSWordPackage",
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "filePath",
+                          "value": {
+                            "type": "FILE",
+                            "expression": "file://$WordFilePathRenamed$"
+                          }
+                        },
+                        {
+                          "name": "replaceText",
+                          "value": {
+                            "type": "STRING",
+                            "string": "AA-EMPLOYMENTSTATUS"
+                          }
+                        },
+                        {
+                          "name": "newText",
+                          "value": {
+                            "type": "STRING",
+                            "expression": "$sEmploymentStatus$"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "uid": "d526a5b7-9f2a-4729-8267-ef006190b10e",
+                      "commandName": "ReplaceText",
+                      "packageName": "MSWordPackage",
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "filePath",
+                          "value": {
+                            "type": "FILE",
+                            "expression": "file://$WordFilePathRenamed$"
+                          }
+                        },
+                        {
+                          "name": "replaceText",
+                          "value": {
+                            "type": "STRING",
+                            "string": "AA-EMPLOYERNAME"
+                          }
+                        },
+                        {
+                          "name": "newText",
+                          "value": {
+                            "type": "STRING",
+                            "expression": "$sEmployerName$"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "uid": "b256da97-9917-45b3-8175-ccd41429d2eb",
+                      "commandName": "ReplaceText",
+                      "packageName": "MSWordPackage",
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "filePath",
+                          "value": {
+                            "type": "FILE",
+                            "expression": "file://$WordFilePathRenamed$"
+                          }
+                        },
+                        {
+                          "name": "replaceText",
+                          "value": {
+                            "type": "STRING",
+                            "string": "AA-MONTHLYINCOME"
+                          }
+                        },
+                        {
+                          "name": "newText",
+                          "value": {
+                            "type": "STRING",
+                            "expression": "$sMonthlyIncome$"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "uid": "dab3914d-9acd-4216-8cea-7a5fd3635138",
+                      "commandName": "ReplaceText",
+                      "packageName": "MSWordPackage",
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "filePath",
+                          "value": {
+                            "type": "FILE",
+                            "expression": "file://$WordFilePathRenamed$"
+                          }
+                        },
+                        {
+                          "name": "replaceText",
+                          "value": {
+                            "type": "STRING",
+                            "string": "AA-MONTHLYPAYMENT"
+                          }
+                        },
+                        {
+                          "name": "newText",
+                          "value": {
+                            "type": "STRING",
+                            "expression": "$sMonthlyPayment$"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "uid": "1f02b925-c605-4cd6-b85c-dbba4a9492f4",
+                      "commandName": "ReplaceText",
+                      "packageName": "MSWordPackage",
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "filePath",
+                          "value": {
+                            "type": "FILE",
+                            "expression": "file://$WordFilePathRenamed$"
+                          }
+                        },
+                        {
+                          "name": "replaceText",
+                          "value": {
+                            "type": "STRING",
+                            "string": "AA-TYPEOFCARD"
+                          }
+                        },
+                        {
+                          "name": "newText",
+                          "value": {
+                            "type": "STRING",
+                            "expression": "$sTypeofCard$"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "title",
+                      "value": {
+                        "type": "STRING",
+                        "string": "TemplateApplication Creation"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "branches": [],
+              "disabled": false,
+              "attributes": [
+                {
+                  "attributes": [
+                    {
+                      "name": "variable",
+                      "value": {
+                        "type": "STRING",
+                        "expression": "$ExcelRow{\"Customer Id\"}$"
+                      }
+                    },
+                    {
+                      "name": "operator",
+                      "value": {
+                        "type": "STRING",
+                        "string": "EQ"
+                      }
+                    },
+                    {
+                      "name": "value",
+                      "value": {
+                        "type": "STRING",
+                        "expression": "$sCustomerID$"
+                      }
+                    },
+                    {
+                      "name": "matchCase",
+                      "value": {
+                        "type": "BOOLEAN",
+                        "boolean": true
+                      }
+                    },
+                    {
+                      "name": "isIgnoreCarriage",
+                      "value": {
+                        "type": "BOOLEAN",
+                        "boolean": false
+                      }
+                    }
+                  ],
+                  "name": "condition",
+                  "value": {
+                    "type": "CONDITIONAL",
+                    "conditionalName": "stringVariable",
+                    "packageName": "String"
+                  }
+                }
+              ]
+            }
+          ],
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "loopType",
+              "value": {
+                "type": "STRING",
+                "string": "ITERATOR"
+              }
+            },
+            {
+              "name": "iterator",
+              "returnTo": {
+                "type": "VARIABLE",
+                "variableName": "ExcelRow"
+              },
+              "attributes": [
+                {
+                  "name": "loopSelection",
+                  "value": {
+                    "type": "STRING",
+                    "string": "ALL_ROWS"
+                  }
+                },
+                {
+                  "name": "session",
+                  "value": {
+                    "type": "SESSION",
+                    "expression": "$CardData$"
+                  }
+                }
+              ],
+              "value": {
+                "type": "ITERATOR",
+                "iteratorName": "loop.iterators.excel",
+                "packageName": "Excel"
+              }
+            }
+          ]
+        },
+        {
+          "uid": "b9a84649-1fab-442e-9485-7033500f3d69",
+          "commandName": "CloseSpreadsheet",
+          "packageName": "Excel",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "isSave",
+              "value": {
+                "type": "BOOLEAN",
+                "boolean": true
+              }
+            },
+            {
+              "name": "session",
+              "value": {
+                "type": "SESSION",
+                "expression": "$CardData$"
+              }
+            }
+          ]
+        },
+        {
+          "uid": "393c75fc-8421-4e66-93fd-0e39eea943ac",
+          "commandName": "if",
+          "packageName": "If",
+          "children": [
+            {
+              "uid": "abc6e22b-d55c-4c88-a87b-8824a82cea3f",
+              "commandName": "throw",
+              "packageName": "ErrorHandler",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "message",
+                  "value": {
+                    "type": "STRING",
+                    "expression": "The Entered Employee ID : $sCustomerID$ is not valid !!!!!!!!!!!!!"
+                  }
+                },
+                {
+                  "name": "exceptionType",
+                  "value": {
+                    "type": "EXCEPTION",
+                    "exceptionName": "BotException",
+                    "packageName": "ErrorHandler"
+                  }
+                }
+              ]
+            }
+          ],
+          "branches": [],
+          "disabled": false,
+          "attributes": [
+            {
+              "attributes": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "STRING",
+                    "expression": "$Match$"
+                  }
+                },
+                {
+                  "name": "operator",
+                  "value": {
+                    "type": "STRING",
+                    "string": "NEQ"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "STRING",
+                    "string": "Success"
+                  }
+                },
+                {
+                  "name": "matchCase",
+                  "value": {
+                    "type": "BOOLEAN",
+                    "boolean": true
+                  }
+                },
+                {
+                  "name": "isIgnoreCarriage",
+                  "value": {
+                    "type": "BOOLEAN",
+                    "boolean": false
+                  }
+                }
+              ],
+              "name": "condition",
+              "value": {
+                "type": "CONDITIONAL",
+                "conditionalName": "stringVariable",
+                "packageName": "String"
+              }
+            }
+          ]
+        },
+        {
+          "uid": "85b464d1-86be-4797-a3b6-64fc3c8888ae",
+          "commandName": "step",
+          "packageName": "Step",
+          "children": [
+            {
+              "uid": "b8c68cca-0def-4478-8f19-ba769de4db7a",
+              "commandName": "assign",
+              "packageName": "String",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "sourceString",
+                  "value": {
+                    "type": "STRING",
+                    "expression": "$WordFilePathRenamed$"
+                  }
+                }
+              ],
+              "returnTo": {
+                "type": "VARIABLE",
+                "variableName": "sWordFilePath"
+              }
+            },
+            {
+              "uid": "9d4ed34d-acbd-4df1-bb7b-6c87a956a1d8",
+              "commandName": "python.commands.openScript",
+              "packageName": "Python",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "scriptOption",
+                  "value": {
+                    "type": "STRING",
+                    "string": "SCRIPT"
+                  }
+                },
+                {
+                  "name": "script",
+                  "value": {
+                    "type": "STRING",
+                    "string": "from docx2pdf import convert\ndef WordToPdfConversion(strWordFilePath):\n\tx=strWordFilePath;\n\tconvert(x,r\"C:\\Users\\USER\\OneDrive\\Documents\\AA\\CreditCardProcessing\\Template\\Output.pdf\")\n\treturn 'Success'"
+                  }
+                },
+                {
+                  "name": "version",
+                  "value": {
+                    "type": "STRING",
+                    "string": "3"
+                  }
+                }
+              ],
+              "returnTo": {
+                "type": "SESSION",
+                "sessionName": {
+                  "type": "STRING",
+                  "string": "Default"
+                },
+                "sessionTarget": "LOCAL"
+              }
+            },
+            {
+              "uid": "412b795d-8db6-402c-aae3-40fd0f074056",
+              "commandName": "python.commands.executeFunction",
+              "packageName": "Python",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "session",
+                  "value": {
+                    "type": "SESSION",
+                    "sessionName": {
+                      "type": "STRING",
+                      "string": "Default"
+                    }
+                  }
+                },
+                {
+                  "name": "functionName",
+                  "value": {
+                    "type": "STRING",
+                    "string": "WordToPdfConversion"
+                  }
+                },
+                {
+                  "name": "argument",
+                  "value": {
+                    "type": "VARIABLE",
+                    "variableName": "sWordFilePath"
+                  }
+                },
+                {
+                  "name": "exactMessage",
+                  "value": {
+                    "type": "BOOLEAN",
+                    "boolean": true
+                  }
+                }
+              ],
+              "returnTo": {
+                "type": "VARIABLE",
+                "variableName": "sFileConversionStatus"
+              }
+            },
+            {
+              "uid": "bb2e9363-ee16-48a8-8c85-15c98ff68b5b",
+              "commandName": "python.commands.closeScript",
+              "packageName": "Python",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "session",
+                  "value": {
+                    "sessionName": {
+                      "string": "Default",
+                      "type": "STRING"
+                    },
+                    "type": "SESSION"
+                  }
+                }
+              ]
+            },
+            {
+              "uid": "11a3c887-5247-4dbf-847e-63ddfe76e667",
+              "commandName": "delay",
+              "packageName": "Delay",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "delayType",
+                  "value": {
+                    "string": "REGULAR",
+                    "type": "STRING"
+                  }
+                },
+                {
+                  "name": "delayTime",
+                  "value": {
+                    "number": "50",
+                    "type": "NUMBER"
+                  }
+                },
+                {
+                  "name": "timeUnit",
+                  "value": {
+                    "string": "MILLISECONDS",
+                    "type": "STRING"
+                  }
+                }
+              ]
+            },
+            {
+              "uid": "7586cd99-77a6-4796-b0a4-2cef52b7f14d",
+              "commandName": "if",
+              "packageName": "If",
+              "children": [
+                {
+                  "uid": "53a22ca7-62df-4acb-b3e3-2b8664ac3447",
+                  "commandName": "logToFile",
+                  "packageName": "LogToFile",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "filePath",
+                      "value": {
+                        "type": "FILE",
+                        "expression": "file:///C:/Users/USER/OneDrive/Documents/AA/CreditCardProcessing/Logs/$sCurrentDay$_SuccessLog.txt"
+                      }
+                    },
+                    {
+                      "name": "logContent",
+                      "value": {
+                        "type": "STRING",
+                        "string": "PDF document has been created succesfully"
+                      }
+                    },
+                    {
+                      "name": "appendTimestamp",
+                      "value": {
+                        "type": "BOOLEAN",
+                        "boolean": true
+                      }
+                    },
+                    {
+                      "name": "logOption",
+                      "value": {
+                        "type": "STRING",
+                        "string": "APPEND_FILE"
+                      }
+                    },
+                    {
+                      "name": "encodingValue",
+                      "value": {
+                        "type": "STRING",
+                        "string": "ANSI"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "branches": [
+                {
+                  "uid": "0d38fcff-8312-4192-9f22-b5794a51d65d",
+                  "commandName": "else",
+                  "packageName": "If",
+                  "children": [
+                    {
+                      "uid": "3610f16f-1f09-4087-99e7-86388c1d46b5",
+                      "commandName": "throw",
+                      "packageName": "ErrorHandler",
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "message",
+                          "value": {
+                            "type": "STRING",
+                            "string": "The Python script has not been executed and file is not converted to PDF"
+                          }
+                        },
+                        {
+                          "name": "exceptionType",
+                          "value": {
+                            "type": "EXCEPTION",
+                            "exceptionName": "BotException",
+                            "packageName": "ErrorHandler"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "disabled": false
+                }
+              ],
+              "disabled": false,
+              "attributes": [
+                {
+                  "attributes": [
+                    {
+                      "name": "variable",
+                      "value": {
+                        "type": "STRING",
+                        "expression": "$sFileConversionStatus$"
+                      }
+                    },
+                    {
+                      "name": "operator",
+                      "value": {
+                        "type": "STRING",
+                        "string": "EQ"
+                      }
+                    },
+                    {
+                      "name": "value",
+                      "value": {
+                        "type": "STRING",
+                        "string": "Success"
+                      }
+                    },
+                    {
+                      "name": "matchCase",
+                      "value": {
+                        "type": "BOOLEAN",
+                        "boolean": false
+                      }
+                    },
+                    {
+                      "name": "isIgnoreCarriage",
+                      "value": {
+                        "type": "BOOLEAN",
+                        "boolean": false
+                      }
+                    }
+                  ],
+                  "name": "condition",
+                  "value": {
+                    "type": "CONDITIONAL",
+                    "conditionalName": "stringVariable",
+                    "packageName": "String"
+                  }
+                }
+              ]
+            },
+            {
+              "uid": "182824a8-a8d7-4850-8194-b70929563584",
+              "commandName": "if",
+              "packageName": "If",
+              "children": [
+                {
+                  "uid": "1f192b56-d43a-476c-a0c9-b6871bdd1b69",
+                  "commandName": "beforeAfter",
+                  "packageName": "String",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "sourceString",
+                      "value": {
+                        "type": "STRING",
+                        "expression": "$WordFilePathRenamed$"
+                      }
+                    },
+                    {
+                      "name": "getCharacters",
+                      "value": {
+                        "type": "STRING",
+                        "string": "AFTER"
+                      }
+                    },
+                    {
+                      "name": "afterString",
+                      "value": {
+                        "type": "STRING",
+                        "string": ".docx"
+                      }
+                    },
+                    {
+                      "name": "afterOccurrence",
+                      "value": {
+                        "type": "NUMBER",
+                        "number": "1"
+                      }
+                    },
+                    {
+                      "name": "ifNoMatchFound",
+                      "value": {
+                        "type": "STRING",
+                        "string": "EMPTY"
+                      }
+                    },
+                    {
+                      "name": "noOfCharsToGet",
+                      "value": {
+                        "type": "STRING",
+                        "string": "ALL"
+                      }
+                    },
+                    {
+                      "name": "isCaseSensitive",
+                      "value": {
+                        "type": "STRING",
+                        "string": "true"
+                      }
+                    },
+                    {
+                      "name": "trimSpaces",
+                      "value": {
+                        "type": "BOOLEAN",
+                        "boolean": true
+                      }
+                    },
+                    {
+                      "name": "removeEnter",
+                      "value": {
+                        "type": "BOOLEAN",
+                        "boolean": true
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "sFileName"
+                  }
+                },
+                {
+                  "uid": "51095395-d0ed-493c-9aa1-96e0296b8d9d",
+                  "commandName": "renameFiles",
+                  "packageName": "File",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "filePath",
+                      "value": {
+                        "type": "FILE",
+                        "string": "file:///C:/Users/USER/OneDrive/Documents/AA/CreditCardProcessing/Template/Output.pdf"
+                      }
+                    },
+                    {
+                      "name": "newFileName",
+                      "value": {
+                        "type": "STRING",
+                        "expression": "$sFileName$.pdf"
+                      }
+                    },
+                    {
+                      "name": "isSize",
+                      "value": {
+                        "type": "BOOLEAN",
+                        "boolean": false
+                      }
+                    },
+                    {
+                      "name": "isDate",
+                      "value": {
+                        "type": "BOOLEAN",
+                        "boolean": false
+                      }
+                    }
+                  ]
+                },
+                {
+                  "uid": "88652505-32ce-4b9a-a55b-2b9743fec9a6",
+                  "commandName": "assign",
+                  "packageName": "String",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "sourceString",
+                      "value": {
+                        "type": "STRING",
+                        "expression": "$sFileName$.pdf"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "sDocumentPDFPath"
+                  }
+                }
+              ],
+              "branches": [],
+              "disabled": false,
+              "attributes": [
+                {
+                  "attributes": [
+                    {
+                      "name": "sourceFilePath",
+                      "value": {
+                        "type": "FILE",
+                        "string": "file:///C:/Users/USER/OneDrive/Documents/AA/CreditCardProcessing/Template/Output.pdf"
+                      }
+                    },
+                    {
+                      "name": "waitTimeout",
+                      "value": {
+                        "type": "NUMBER",
+                        "number": "3"
+                      }
+                    }
+                  ],
+                  "name": "condition",
+                  "value": {
+                    "type": "CONDITIONAL",
+                    "conditionalName": "fileExists",
+                    "packageName": "File"
+                  }
+                }
+              ]
+            }
+          ],
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "title",
+              "value": {
+                "type": "STRING",
+                "string": "Conversion Word To PDF Using Python"
+              }
+            }
+          ]
+        }
+      ],
+      "branches": [
+        {
+          "uid": "8f7fc45c-1968-418b-96fb-b688cf769acc",
+          "commandName": "catch",
+          "packageName": "ErrorHandler",
+          "children": [
+            {
+              "uid": "bc3ffdee-0f9a-4cd6-a86f-2cb70d3de182",
+              "commandName": "logVariablesToFile",
+              "packageName": "LogToFile",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "filePath",
+                  "value": {
+                    "type": "FILE",
+                    "expression": "file:///C:/Users/USER/OneDrive/Documents/AA/CreditCardProcessing/Logs/$sCurrentDay$_ErrorLog.txt"
+                  }
+                },
+                {
+                  "name": "logOption",
+                  "value": {
+                    "type": "STRING",
+                    "string": "APPEND_FILE"
+                  }
+                },
+                {
+                  "name": "appendTimestamp",
+                  "value": {
+                    "type": "BOOLEAN",
+                    "boolean": true
+                  }
+                },
+                {
+                  "name": "variables",
+                  "value": {
+                    "type": "VARIABLEMAP",
+                    "variableMapNames": [
+                      "errormessage",
+                      "errorlinenumber",
+                      "excelfilepath",
+                      "match"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "uid": "68384f51-80f2-4406-af69-769989b0a006",
+              "commandName": "logToFile",
+              "packageName": "LogToFile",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "filePath",
+                  "value": {
+                    "type": "FILE",
+                    "expression": "file:///C:/Users/USER/OneDrive/Documents/AA/CreditCardProcessing/Logs/$sCurrentDay$_ErrorLog.txt"
+                  }
+                },
+                {
+                  "name": "logContent",
+                  "value": {
+                    "type": "STRING",
+                    "string": "Exception has been occured on the running work flow!!!!!"
+                  }
+                },
+                {
+                  "name": "appendTimestamp",
+                  "value": {
+                    "type": "BOOLEAN",
+                    "boolean": true
+                  }
+                },
+                {
+                  "name": "logOption",
+                  "value": {
+                    "type": "STRING",
+                    "string": "APPEND_FILE"
+                  }
+                },
+                {
+                  "name": "encodingValue",
+                  "value": {
+                    "type": "STRING",
+                    "string": "ANSI"
+                  }
+                }
+              ]
+            }
+          ],
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "exceptionType",
+              "value": {
+                "type": "EXCEPTION",
+                "exceptionName": "BotException",
+                "packageName": "ErrorHandler"
+              }
+            },
+            {
+              "name": "continueOnError",
+              "value": {
+                "type": "BOOLEAN",
+                "boolean": false
+              }
+            }
+          ],
+          "returns": {
+            "errorMessage": {
+              "type": "VARIABLE",
+              "variableName": "ErrorMessage"
+            },
+            "errorLineNumber": {
+              "type": "VARIABLE",
+              "variableName": "ErrorLineNumber"
+            }
+          }
+        },
+        {
+          "uid": "faf8ef4e-d7d0-4e97-845d-d76465ca8637",
+          "commandName": "finally",
+          "packageName": "ErrorHandler",
+          "children": [
+            {
+              "uid": "330d6172-f912-40f6-b537-3bc2f7f5f528",
+              "commandName": "if",
+              "packageName": "If",
+              "children": [
+                {
+                  "uid": "67078652-8784-4248-9c72-171cc335a96d",
+                  "commandName": "logVariablesToFile",
+                  "packageName": "LogToFile",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "filePath",
+                      "value": {
+                        "type": "FILE",
+                        "expression": "file:///C:/Users/USER/OneDrive/Documents/AA/CreditCardProcessing/Logs/$sCurrentDay$_SuccessLog.txt"
+                      }
+                    },
+                    {
+                      "name": "logOption",
+                      "value": {
+                        "type": "STRING",
+                        "string": "APPEND_FILE"
+                      }
+                    },
+                    {
+                      "name": "appendTimestamp",
+                      "value": {
+                        "type": "BOOLEAN",
+                        "boolean": true
+                      }
+                    },
+                    {
+                      "name": "variables",
+                      "value": {
+                        "type": "VARIABLEMAP",
+                        "variableMapNames": [
+                          "sEmailId",
+                          "match",
+                          "sAddress",
+                          "sCity",
+                          "sCurrentDay",
+                          "sCustomerID",
+                          "sCustomerName",
+                          "sDateofBirth",
+                          "sEmployerName",
+                          "sEmploymentStatus",
+                          "sMaritalStatus",
+                          "sMonthlyIncome",
+                          "sMonthlyPayment",
+                          "sPhoneNumber",
+                          "sState",
+                          "sTypeofCard",
+                          "sZip"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "uid": "89fded75-4eaf-4f58-ac26-a3283c272a8b",
+                  "commandName": "logToFile",
+                  "packageName": "LogToFile",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "filePath",
+                      "value": {
+                        "type": "FILE",
+                        "expression": "file:///C:/Users/USER/OneDrive/Documents/AA/CreditCardProcessing/Logs/$sCurrentDay$_SuccessLog.txt"
+                      }
+                    },
+                    {
+                      "name": "logContent",
+                      "value": {
+                        "type": "STRING",
+                        "string": "Work flow has been executed succesfully"
+                      }
+                    },
+                    {
+                      "name": "appendTimestamp",
+                      "value": {
+                        "type": "BOOLEAN",
+                        "boolean": true
+                      }
+                    },
+                    {
+                      "name": "logOption",
+                      "value": {
+                        "type": "STRING",
+                        "string": "APPEND_FILE"
+                      }
+                    },
+                    {
+                      "name": "encodingValue",
+                      "value": {
+                        "type": "STRING",
+                        "string": "ANSI"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "branches": [],
+              "disabled": false,
+              "attributes": [
+                {
+                  "attributes": [
+                    {
+                      "name": "variable",
+                      "value": {
+                        "type": "NUMBER",
+                        "expression": "$ErrorMessage.String:length$"
+                      }
+                    },
+                    {
+                      "name": "operator",
+                      "value": {
+                        "type": "STRING",
+                        "string": "EQ"
+                      }
+                    },
+                    {
+                      "name": "value",
+                      "value": {
+                        "type": "NUMBER",
+                        "number": "0"
+                      }
+                    }
+                  ],
+                  "operatorAttribute": {
+                    "operator": "AND",
+                    "attributes": [
+                      {
+                        "name": "variable",
+                        "value": {
+                          "type": "NUMBER",
+                          "expression": "$ErrorLineNumber$"
+                        }
+                      },
+                      {
+                        "name": "operator",
+                        "value": {
+                          "type": "STRING",
+                          "string": "EQ"
+                        }
+                      },
+                      {
+                        "name": "value",
+                        "value": {
+                          "type": "NUMBER",
+                          "number": "0"
+                        }
+                      }
+                    ],
+                    "value": {
+                      "type": "CONDITIONAL",
+                      "conditionalName": "numberVariable",
+                      "packageName": "Number"
+                    }
+                  },
+                  "name": "condition",
+                  "value": {
+                    "type": "CONDITIONAL",
+                    "conditionalName": "numberVariable",
+                    "packageName": "Number"
+                  }
+                }
+              ]
+            }
+          ],
+          "disabled": false
+        }
+      ],
+      "disabled": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "sCustomerID",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": true,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sCustomerName",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sAddress",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sCity",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sState",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sZip",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sMaritalStatus",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sDateofBirth",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sPhoneNumber",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sEmailId",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sEmploymentStatus",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sEmployerName",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sMonthlyIncome",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sMonthlyPayment",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sTypeofCard",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "CardData",
+      "description": "",
+      "type": "SESSION",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "sessionType": "Excel"
+    },
+    {
+      "name": "ExcelRow",
+      "description": "",
+      "type": "RECORD",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "RECORD",
+        "record": {
+          "schema": [],
+          "values": []
+        }
+      }
+    },
+    {
+      "name": "Match",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "ErrorLineNumber",
+      "description": "",
+      "type": "NUMBER",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "NUMBER",
+        "number": "0"
+      }
+    },
+    {
+      "name": "ErrorMessage",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sCurrentDay",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "excelFilePath",
+      "description": "",
+      "type": "STRING",
+      "readOnly": true,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": "C:\\Users\\USER\\OneDrive\\Documents\\AA\\CreditCardProcessing\\ApplicantsDetails.xlsx"
+      }
+    },
+    {
+      "name": "TemplateFilePath",
+      "description": "",
+      "type": "STRING",
+      "readOnly": true,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": "C:\\Users\\USER\\OneDrive\\Documents\\AA\\CreditCardProcessing\\Template\\CreditCardApplication_Template.docx"
+      }
+    },
+    {
+      "name": "WordFilePathRenamed",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sApplicationPath",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sWordFilePath",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sFileConversionStatus",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sFileName",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sDocumentPDFPath",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    }
+  ],
+  "packages": [
+    {
+      "name": "Datetime",
+      "version": "2.16.1",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Delay",
+      "version": "3.10.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "ErrorHandler",
+      "version": "2.13.0-20241115-120032",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Excel",
+      "version": "6.23.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "File",
+      "version": "6.13.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "If",
+      "version": "3.8.0-20241115-115929",
+      "settingsAttributes": []
+    },
+    {
+      "name": "LogToFile",
+      "version": "3.10.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Loop",
+      "version": "3.9.2-20241212-064706",
+      "settingsAttributes": []
+    },
+    {
+      "name": "MSWordPackage",
+      "version": "1.0.11-20200503-114430",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Number",
+      "version": "3.10.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Python",
+      "version": "2.19.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Step",
+      "version": "2.7.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "String",
+      "version": "5.11.3",
+      "settingsAttributes": []
+    },
+    {
+      "name": "System",
+      "version": "3.16.0",
+      "settingsAttributes": []
+    }
+  ],
+  "properties": {
+    "botCodeVersion": "7",
+    "improvedNumberSupport": true,
+    "timeout": "0s",
+    "automationPriority": "PRIORITY_MEDIUM",
+    "runInChildWindow": false,
+    "runInChildWindowMode": "DESKTOP"
+  },
+  "workItemTemplateName": null
+}

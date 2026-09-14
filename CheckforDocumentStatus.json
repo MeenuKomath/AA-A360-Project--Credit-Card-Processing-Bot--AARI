@@ -1,0 +1,1388 @@
+{
+  "triggers": [],
+  "nodes": [
+    {
+      "uid": "28a57a72-163b-44c0-9bee-cc6eba0df3f3",
+      "commandName": "try",
+      "packageName": "ErrorHandler",
+      "children": [
+        {
+          "uid": "cacfc842-5102-4c6d-ac4e-33e835389afa",
+          "commandName": "Comment",
+          "packageName": "Comment",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "comment",
+              "value": {
+                "type": "STRING",
+                "string": "Send signature status"
+              }
+            }
+          ]
+        },
+        {
+          "uid": "f325a862-ec6b-42fe-96bc-89f97ee9c5b0",
+          "commandName": "toString",
+          "packageName": "Datetime",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "source",
+              "value": {
+                "type": "DATETIME",
+                "expression": "$System:Date$"
+              }
+            },
+            {
+              "name": "selectPattern",
+              "value": {
+                "type": "STRING",
+                "string": "PREBUILT"
+              }
+            },
+            {
+              "name": "preBuiltPattern",
+              "value": {
+                "type": "STRING",
+                "string": "ISO_LOCAL_DATE"
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "sCurrentDay"
+          }
+        },
+        {
+          "uid": "1dbecd74-b79a-4ec2-9167-6c0b4b6195f1",
+          "commandName": "restGet",
+          "packageName": "Rest",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "uriOption",
+              "value": {
+                "type": "STRING",
+                "string": "text"
+              }
+            },
+            {
+              "name": "uri",
+              "value": {
+                "type": "STRING",
+                "expression": "https://api.digisigner.com/v1/signature_requests/$signature_request_id$"
+              }
+            },
+            {
+              "name": "proxyType",
+              "value": {
+                "type": "STRING",
+                "string": "SYSTEM"
+              }
+            },
+            {
+              "name": "authenticationMode",
+              "value": {
+                "type": "STRING",
+                "string": "Basic"
+              }
+            },
+            {
+              "name": "basicUserName",
+              "value": {
+                "type": "CREDENTIAL",
+                "expression": "$APIKey$"
+              }
+            },
+            {
+              "name": "basicPassword",
+              "value": {
+                "type": "STRING",
+                "expression": "$UserName$"
+              }
+            },
+            {
+              "name": "captureFailureResponse",
+              "value": {
+                "type": "BOOLEAN",
+                "boolean": true
+              }
+            },
+            {
+              "name": "allowInsecureConnection",
+              "value": {
+                "type": "BOOLEAN",
+                "boolean": true
+              }
+            },
+            {
+              "name": "acceptCookies",
+              "value": {
+                "type": "BOOLEAN",
+                "boolean": true
+              }
+            },
+            {
+              "name": "downloadFile",
+              "value": {
+                "type": "BOOLEAN",
+                "boolean": false
+              }
+            },
+            {
+              "name": "timeOut",
+              "value": {
+                "type": "NUMBER",
+                "number": "60000"
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "SignatureStatus"
+          }
+        },
+        {
+          "uid": "b59c87b6-8ad3-43d7-a94a-d0bc3b218051",
+          "commandName": "StartSession",
+          "packageName": "Json",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "inputType",
+              "value": {
+                "type": "STRING",
+                "string": "text"
+              }
+            },
+            {
+              "name": "data",
+              "value": {
+                "type": "STRING",
+                "expression": "$SignatureStatus{Body}$"
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "SESSION",
+            "sessionName": {
+              "type": "STRING",
+              "string": "Default"
+            },
+            "sessionTarget": "LOCAL"
+          }
+        },
+        {
+          "uid": "ffecfcc8-6dfd-40f5-9e86-ecccc767bc57",
+          "commandName": "GetNodeValue",
+          "packageName": "Json",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "nodePath",
+              "value": {
+                "type": "STRING",
+                "string": "documents"
+              }
+            },
+            {
+              "name": "session",
+              "value": {
+                "type": "SESSION",
+                "sessionName": {
+                  "type": "STRING",
+                  "string": "Default"
+                }
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "Document_details"
+          }
+        },
+        {
+          "uid": "26558f0b-2f02-49e1-90c0-ea39ee768b8c",
+          "commandName": "Initialize",
+          "packageName": "JSONHandler",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "sessionName",
+              "value": {
+                "type": "STRING",
+                "string": "Default"
+              }
+            },
+            {
+              "name": "jsonString",
+              "value": {
+                "type": "STRING",
+                "expression": "$SignatureStatus{Body}$"
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "ReturnString"
+          }
+        },
+        {
+          "uid": "e189c6ec-11fd-4f4e-8ec5-6b1ecfca458b",
+          "commandName": "Query",
+          "packageName": "JSONHandler",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "sessionName",
+              "value": {
+                "type": "STRING",
+                "string": "Default"
+              }
+            },
+            {
+              "name": "jsonQuery",
+              "value": {
+                "type": "STRING",
+                "string": "documents[0]"
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "docu_Signers"
+          }
+        },
+        {
+          "uid": "ee77530e-4a5b-4a32-9168-83cf36c73526",
+          "commandName": "EndSession",
+          "packageName": "Json",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "session",
+              "value": {
+                "sessionName": {
+                  "string": "Default",
+                  "type": "STRING"
+                },
+                "type": "SESSION"
+              }
+            }
+          ]
+        },
+        {
+          "uid": "1b037c30-6c43-4e60-819a-480d072f101a",
+          "commandName": "StartSession",
+          "packageName": "Json",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "inputType",
+              "value": {
+                "type": "STRING",
+                "string": "text"
+              }
+            },
+            {
+              "name": "data",
+              "value": {
+                "type": "STRING",
+                "expression": "$docu_Signers$"
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "SESSION",
+            "sessionName": {
+              "type": "STRING",
+              "string": "Default1"
+            },
+            "sessionTarget": "LOCAL"
+          }
+        },
+        {
+          "uid": "32430c61-15c6-4d8e-8d01-e64651277292",
+          "commandName": "Initialize",
+          "packageName": "JSONHandler",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "sessionName",
+              "value": {
+                "type": "STRING",
+                "string": "Default1"
+              }
+            },
+            {
+              "name": "jsonString",
+              "value": {
+                "type": "STRING",
+                "expression": "$docu_Signers$"
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "isSigStatus"
+          }
+        },
+        {
+          "uid": "4b0e72ca-e250-4329-9d54-6fd08b0bf3b9",
+          "commandName": "Query",
+          "packageName": "JSONHandler",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "sessionName",
+              "value": {
+                "type": "STRING",
+                "string": "Default1"
+              }
+            },
+            {
+              "name": "jsonQuery",
+              "value": {
+                "type": "STRING",
+                "string": "signers[0]"
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "signatureCurrentStatus"
+          }
+        },
+        {
+          "uid": "c5c6bf3c-8628-40a9-83fc-5f62fc8fa9d2",
+          "commandName": "EndSession",
+          "packageName": "Json",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "session",
+              "value": {
+                "type": "SESSION",
+                "sessionName": {
+                  "type": "STRING",
+                  "string": "Default1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "uid": "4be49d81-9c16-4ee0-8595-c71584ee5240",
+          "commandName": "StartSession",
+          "packageName": "Json",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "inputType",
+              "value": {
+                "type": "STRING",
+                "string": "text"
+              }
+            },
+            {
+              "name": "data",
+              "value": {
+                "type": "STRING",
+                "expression": "$signatureCurrentStatus$"
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "SESSION",
+            "sessionName": {
+              "type": "STRING",
+              "string": "Default2"
+            },
+            "sessionTarget": "LOCAL"
+          }
+        },
+        {
+          "uid": "586debc8-ed41-4a2a-8b93-e1f5d38ceb6b",
+          "commandName": "GetNodeValue",
+          "packageName": "Json",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "nodePath",
+              "value": {
+                "type": "STRING",
+                "string": "is_signature_completed"
+              }
+            },
+            {
+              "name": "session",
+              "value": {
+                "type": "SESSION",
+                "sessionName": {
+                  "type": "STRING",
+                  "string": "Default2"
+                }
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "FinalStatus"
+          }
+        },
+        {
+          "uid": "06b226bb-31c4-4a82-9b9f-61c54c9da8b8",
+          "commandName": "GetNodeValue",
+          "packageName": "Json",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "nodePath",
+              "value": {
+                "type": "STRING",
+                "string": "email"
+              }
+            },
+            {
+              "name": "session",
+              "value": {
+                "type": "SESSION",
+                "sessionName": {
+                  "type": "STRING",
+                  "string": "Default2"
+                }
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "Email"
+          }
+        },
+        {
+          "uid": "5483abaa-7c8d-4712-a681-d10cc3e22c62",
+          "commandName": "GetNodeValue",
+          "packageName": "Json",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "nodePath",
+              "value": {
+                "type": "STRING",
+                "string": "sign_document_url"
+              }
+            },
+            {
+              "name": "session",
+              "value": {
+                "type": "SESSION",
+                "sessionName": {
+                  "type": "STRING",
+                  "string": "Default2"
+                }
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "sign_document_url"
+          }
+        },
+        {
+          "uid": "7e2b2e1b-a02b-485a-8484-ea9fefc49dca",
+          "commandName": "EndSession",
+          "packageName": "Json",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "session",
+              "value": {
+                "type": "SESSION",
+                "sessionName": {
+                  "type": "STRING",
+                  "string": "Default2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "uid": "96fb560e-844a-47ea-a75c-b7b1ab8b09ea",
+          "commandName": "if",
+          "packageName": "If",
+          "children": [
+            {
+              "uid": "f0819549-974f-4495-bebd-812ccc2f1c34",
+              "commandName": "assign",
+              "packageName": "String",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "sourceString",
+                  "value": {
+                    "type": "STRING",
+                    "string": "Completed "
+                  }
+                }
+              ],
+              "returnTo": {
+                "type": "VARIABLE",
+                "variableName": "sSignatureStatus"
+              }
+            }
+          ],
+          "branches": [
+            {
+              "uid": "2ca55bc0-e71a-42e5-9b5e-cd1e042c896a",
+              "commandName": "else",
+              "packageName": "If",
+              "children": [
+                {
+                  "uid": "a320f72b-0d85-4173-aa52-5500f2eef50e",
+                  "commandName": "assign",
+                  "packageName": "String",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "sourceString",
+                      "value": {
+                        "type": "STRING",
+                        "string": "Sent"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "sSignatureStatus"
+                  }
+                }
+              ],
+              "disabled": false
+            }
+          ],
+          "disabled": false,
+          "attributes": [
+            {
+              "attributes": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "STRING",
+                    "expression": "$FinalStatus$"
+                  }
+                },
+                {
+                  "name": "operator",
+                  "value": {
+                    "type": "STRING",
+                    "string": "EQ"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "STRING",
+                    "string": "true"
+                  }
+                },
+                {
+                  "name": "matchCase",
+                  "value": {
+                    "type": "BOOLEAN",
+                    "boolean": false
+                  }
+                },
+                {
+                  "name": "isIgnoreCarriage",
+                  "value": {
+                    "type": "BOOLEAN",
+                    "boolean": false
+                  }
+                }
+              ],
+              "name": "condition",
+              "value": {
+                "type": "CONDITIONAL",
+                "conditionalName": "stringVariable",
+                "packageName": "String"
+              }
+            }
+          ]
+        }
+      ],
+      "branches": [
+        {
+          "uid": "bd852453-11c7-4e83-992d-4f75f6f954c9",
+          "commandName": "catch",
+          "packageName": "ErrorHandler",
+          "children": [
+            {
+              "uid": "a5dc9f52-9064-4358-b351-95deeaf2920b",
+              "commandName": "logVariablesToFile",
+              "packageName": "LogToFile",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "filePath",
+                  "value": {
+                    "type": "FILE",
+                    "expression": "file:///C:/Users/USER/OneDrive/Documents/AA/CreditCardProcessing/Logs/$sCurrentDay$_ErrorLog.txt"
+                  }
+                },
+                {
+                  "name": "logOption",
+                  "value": {
+                    "type": "STRING",
+                    "string": "APPEND_FILE"
+                  }
+                },
+                {
+                  "name": "appendTimestamp",
+                  "value": {
+                    "type": "BOOLEAN",
+                    "boolean": true
+                  }
+                },
+                {
+                  "name": "variables",
+                  "value": {
+                    "type": "VARIABLEMAP",
+                    "variableMapNames": [
+                      "samplenumber",
+                      "samplestring",
+                      "errormessage",
+                      "errorlinenumber",
+                      "finalstatus",
+                      "match",
+                      "issigstatus"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "uid": "bac0a8ee-cdde-4eae-8a36-47b8a1d9b12c",
+              "commandName": "logToFile",
+              "packageName": "LogToFile",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "filePath",
+                  "value": {
+                    "type": "FILE",
+                    "expression": "file:///C:/Users/USER/OneDrive/Documents/AA/CreditCardProcessing/Logs/$sCurrentDay$_ErrorLog.txt"
+                  }
+                },
+                {
+                  "name": "logContent",
+                  "value": {
+                    "type": "STRING",
+                    "string": "Check for Document status Rest API Call - Exceptions"
+                  }
+                },
+                {
+                  "name": "appendTimestamp",
+                  "value": {
+                    "type": "BOOLEAN",
+                    "boolean": true
+                  }
+                },
+                {
+                  "name": "logOption",
+                  "value": {
+                    "type": "STRING",
+                    "string": "APPEND_FILE"
+                  }
+                },
+                {
+                  "name": "encodingValue",
+                  "value": {
+                    "type": "STRING",
+                    "string": "ANSI"
+                  }
+                }
+              ]
+            }
+          ],
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "exceptionType",
+              "value": {
+                "type": "EXCEPTION",
+                "exceptionName": "BotException",
+                "packageName": "ErrorHandler"
+              }
+            },
+            {
+              "name": "continueOnError",
+              "value": {
+                "type": "BOOLEAN",
+                "boolean": false
+              }
+            }
+          ],
+          "returns": {
+            "errorMessage": {
+              "type": "VARIABLE",
+              "variableName": "ErrorMessage"
+            },
+            "errorLineNumber": {
+              "type": "VARIABLE",
+              "variableName": "ErrorLineNumber"
+            }
+          }
+        },
+        {
+          "uid": "c75d7c51-fc30-4670-8f1f-11edbf9a7f34",
+          "commandName": "finally",
+          "packageName": "ErrorHandler",
+          "children": [
+            {
+              "uid": "f2b11324-25dd-4906-86b8-2e28113f6a3b",
+              "commandName": "if",
+              "packageName": "If",
+              "children": [
+                {
+                  "uid": "b3c4ff4d-f7fd-428f-b3e0-550f21e0b63d",
+                  "commandName": "logVariablesToFile",
+                  "packageName": "LogToFile",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "filePath",
+                      "value": {
+                        "type": "FILE",
+                        "expression": "file:///C:/Users/USER/OneDrive/Documents/AA/CreditCardProcessing/Logs/$sCurrentDay$_SuccessLog.txt"
+                      }
+                    },
+                    {
+                      "name": "logOption",
+                      "value": {
+                        "type": "STRING",
+                        "string": "APPEND_FILE"
+                      }
+                    },
+                    {
+                      "name": "appendTimestamp",
+                      "value": {
+                        "type": "BOOLEAN",
+                        "boolean": true
+                      }
+                    },
+                    {
+                      "name": "variables",
+                      "value": {
+                        "type": "VARIABLEMAP",
+                        "variableMapNames": [
+                          "sEmailId",
+                          "match",
+                          "sAddress",
+                          "sCity",
+                          "sCurrentDay",
+                          "sCustomerID",
+                          "sCustomerName",
+                          "sDateofBirth",
+                          "sEmployerName",
+                          "sEmploymentStatus",
+                          "sMaritalStatus",
+                          "sMonthlyIncome",
+                          "sMonthlyPayment",
+                          "sPhoneNumber",
+                          "sState",
+                          "sTypeofCard",
+                          "sZip"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "uid": "1e4e4f87-e1a2-44a4-ade4-293efabce3cf",
+                  "commandName": "logToFile",
+                  "packageName": "LogToFile",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "filePath",
+                      "value": {
+                        "type": "FILE",
+                        "expression": "file:///C:/Users/USER/OneDrive/Documents/AA/CreditCardProcessing/Logs/$sCurrentDay$_SuccessLog.txt"
+                      }
+                    },
+                    {
+                      "name": "logContent",
+                      "value": {
+                        "type": "STRING",
+                        "string": "Work flow has been executed succesfully"
+                      }
+                    },
+                    {
+                      "name": "appendTimestamp",
+                      "value": {
+                        "type": "BOOLEAN",
+                        "boolean": true
+                      }
+                    },
+                    {
+                      "name": "logOption",
+                      "value": {
+                        "type": "STRING",
+                        "string": "APPEND_FILE"
+                      }
+                    },
+                    {
+                      "name": "encodingValue",
+                      "value": {
+                        "type": "STRING",
+                        "string": "ANSI"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "branches": [],
+              "disabled": false,
+              "attributes": [
+                {
+                  "attributes": [
+                    {
+                      "name": "variable",
+                      "value": {
+                        "type": "NUMBER",
+                        "expression": "$ErrorMessage.String:length$"
+                      }
+                    },
+                    {
+                      "name": "operator",
+                      "value": {
+                        "type": "STRING",
+                        "string": "EQ"
+                      }
+                    },
+                    {
+                      "name": "value",
+                      "value": {
+                        "type": "NUMBER",
+                        "number": "0"
+                      }
+                    }
+                  ],
+                  "operatorAttribute": {
+                    "operator": "AND",
+                    "attributes": [
+                      {
+                        "name": "variable",
+                        "value": {
+                          "type": "NUMBER",
+                          "expression": "$ErrorLineNumber$"
+                        }
+                      },
+                      {
+                        "name": "operator",
+                        "value": {
+                          "type": "STRING",
+                          "string": "EQ"
+                        }
+                      },
+                      {
+                        "name": "value",
+                        "value": {
+                          "type": "NUMBER",
+                          "number": "0"
+                        }
+                      }
+                    ],
+                    "value": {
+                      "type": "CONDITIONAL",
+                      "conditionalName": "numberVariable",
+                      "packageName": "Number"
+                    }
+                  },
+                  "name": "condition",
+                  "value": {
+                    "type": "CONDITIONAL",
+                    "conditionalName": "numberVariable",
+                    "packageName": "Number"
+                  }
+                }
+              ]
+            }
+          ],
+          "disabled": false
+        }
+      ],
+      "disabled": false
+    }
+  ],
+  "variables": [
+    {
+      "type": "NUMBER",
+      "subtype": "UNDEFINED",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "name": "SampleNumber"
+    },
+    {
+      "type": "STRING",
+      "subtype": "UNDEFINED",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "name": "SampleString"
+    },
+    {
+      "name": "APIKey",
+      "description": "",
+      "type": "CREDENTIAL",
+      "readOnly": true,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": "d112794a-dddc-48f1-bf9f-36d7261218af"
+      }
+    },
+    {
+      "name": "ErrorMessage",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "ErrorLineNumber",
+      "description": "",
+      "type": "NUMBER",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "NUMBER",
+        "number": "0"
+      }
+    },
+    {
+      "name": "signature_request_id",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": true,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": "f2f57520-ddf5-4023-934a-f6a1df9a3b1b"
+      }
+    },
+    {
+      "name": "UserName",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": "d112794a-dddc-48f1-bf9f-36d7261218af"
+      }
+    },
+    {
+      "name": "SignatureStatus",
+      "description": "",
+      "type": "DICTIONARY",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "subtype": "STRING",
+      "defaultValue": {
+        "type": "DICTIONARY",
+        "dictionary": []
+      }
+    },
+    {
+      "name": "Document_details",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "ReturnString",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "isSigStatus",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "signatureCurrentStatus",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "docu_Signers",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "FinalStatus",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "Email",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sign_document_url",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sSignatureStatus",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sCurrentDay",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sCustomerID",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": true,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sCustomerName",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sAddress",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sCity",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sState",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sZip",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sMaritalStatus",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sDateofBirth",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sPhoneNumber",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sEmailId",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sEmploymentStatus",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sEmployerName",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sMonthlyIncome",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sMonthlyPayment",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sTypeofCard",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "Match",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    }
+  ],
+  "packages": [
+    {
+      "name": "Comment",
+      "version": "2.17.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Datetime",
+      "version": "2.16.1",
+      "settingsAttributes": []
+    },
+    {
+      "name": "ErrorHandler",
+      "version": "2.13.0-20241115-120032",
+      "settingsAttributes": []
+    },
+    {
+      "name": "If",
+      "version": "3.8.0-20241115-115929",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Json",
+      "version": "1.9.1",
+      "settingsAttributes": []
+    },
+    {
+      "name": "JSONHandler",
+      "version": "1.0.9-20200423-090902",
+      "settingsAttributes": []
+    },
+    {
+      "name": "LogToFile",
+      "version": "3.10.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Number",
+      "version": "3.10.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Rest",
+      "version": "3.24.1",
+      "settingsAttributes": []
+    },
+    {
+      "name": "String",
+      "version": "5.11.3",
+      "settingsAttributes": []
+    },
+    {
+      "name": "System",
+      "version": "3.16.0",
+      "settingsAttributes": []
+    }
+  ],
+  "properties": {
+    "botCodeVersion": "7",
+    "improvedNumberSupport": true,
+    "timeout": "0s",
+    "automationPriority": "PRIORITY_MEDIUM",
+    "runInChildWindow": false,
+    "runInChildWindowMode": "DESKTOP"
+  },
+  "workItemTemplateName": null
+}

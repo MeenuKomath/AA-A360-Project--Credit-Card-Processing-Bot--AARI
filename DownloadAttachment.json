@@ -1,0 +1,530 @@
+{
+  "triggers": [],
+  "nodes": [
+    {
+      "uid": "542ddc8a-85f1-466a-8e58-4291b0fed25b",
+      "commandName": "try",
+      "packageName": "ErrorHandler",
+      "children": [
+        {
+          "uid": "51b66754-be39-4227-9cab-29e045d976be",
+          "commandName": "Comment",
+          "packageName": "Comment",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "comment",
+              "value": {
+                "type": "STRING",
+                "string": "Download attachment from email"
+              }
+            }
+          ]
+        },
+        {
+          "uid": "cd5fc04b-403a-4711-849a-15c37e56ab09",
+          "commandName": "toString",
+          "packageName": "Datetime",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "source",
+              "value": {
+                "type": "DATETIME",
+                "expression": "$System:Date$"
+              }
+            },
+            {
+              "name": "selectPattern",
+              "value": {
+                "type": "STRING",
+                "string": "PREBUILT"
+              }
+            },
+            {
+              "name": "preBuiltPattern",
+              "value": {
+                "type": "STRING",
+                "string": "ISO_LOCAL_DATE"
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "sCurrentDay"
+          }
+        },
+        {
+          "uid": "03f34cb5-9836-4260-bf6c-2be5456dc625",
+          "commandName": "restGet",
+          "packageName": "Rest",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "uriOption",
+              "value": {
+                "type": "STRING",
+                "string": "text"
+              }
+            },
+            {
+              "name": "uri",
+              "value": {
+                "type": "STRING",
+                "expression": "https://api.digisigner.com/v1/documents/$document_id$"
+              }
+            },
+            {
+              "name": "proxyType",
+              "value": {
+                "type": "STRING",
+                "string": "SYSTEM"
+              }
+            },
+            {
+              "name": "authenticationMode",
+              "value": {
+                "type": "STRING",
+                "string": "Basic"
+              }
+            },
+            {
+              "name": "basicUserName",
+              "value": {
+                "type": "CREDENTIAL",
+                "expression": "$APIKey$"
+              }
+            },
+            {
+              "name": "basicPassword",
+              "value": {
+                "type": "STRING",
+                "expression": "$UserName$"
+              }
+            },
+            {
+              "name": "captureFailureResponse",
+              "value": {
+                "type": "BOOLEAN",
+                "boolean": true
+              }
+            },
+            {
+              "name": "allowInsecureConnection",
+              "value": {
+                "type": "BOOLEAN",
+                "boolean": true
+              }
+            },
+            {
+              "name": "acceptCookies",
+              "value": {
+                "type": "BOOLEAN",
+                "boolean": true
+              }
+            },
+            {
+              "name": "downloadFile",
+              "value": {
+                "type": "BOOLEAN",
+                "boolean": true
+              }
+            },
+            {
+              "name": "downloadFileName",
+              "value": {
+                "type": "STRING",
+                "string": "C:\\Users\\USER\\OneDrive\\Documents\\AA\\CreditCardProcessing\\Signed\\Attachment.pdf"
+              }
+            },
+            {
+              "name": "overwriteDownloadFile",
+              "value": {
+                "type": "BOOLEAN",
+                "boolean": true
+              }
+            },
+            {
+              "name": "timeOut",
+              "value": {
+                "type": "NUMBER",
+                "number": "60000"
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "responseDocumentFields"
+          }
+        }
+      ],
+      "branches": [
+        {
+          "uid": "b73c3456-a33b-4c47-8f43-2afbd4d1b742",
+          "commandName": "catch",
+          "packageName": "ErrorHandler",
+          "children": [
+            {
+              "uid": "12404176-9221-4c1b-b10c-af86c574d367",
+              "commandName": "logVariablesToFile",
+              "packageName": "LogToFile",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "filePath",
+                  "value": {
+                    "type": "FILE",
+                    "expression": "file:///C:/Users/USER/OneDrive/Documents/AA/CreditCardProcessing/Logs/$sCurrentDay$_ErrorLog.txt"
+                  }
+                },
+                {
+                  "name": "logOption",
+                  "value": {
+                    "type": "STRING",
+                    "string": "APPEND_FILE"
+                  }
+                },
+                {
+                  "name": "appendTimestamp",
+                  "value": {
+                    "type": "BOOLEAN",
+                    "boolean": true
+                  }
+                },
+                {
+                  "name": "variables",
+                  "value": {
+                    "type": "VARIABLEMAP",
+                    "variableMapNames": [
+                      "errormessage",
+                      "errorlinenumber"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "uid": "6ddf251b-0f63-4703-8e94-3178a3dd7535",
+              "commandName": "logToFile",
+              "packageName": "LogToFile",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "filePath",
+                  "value": {
+                    "type": "FILE",
+                    "expression": "file:///C:/Users/USER/OneDrive/Documents/AA/CreditCardProcessing/Logs/$sCurrentDay$_ErrorLog.txt"
+                  }
+                },
+                {
+                  "name": "logContent",
+                  "value": {
+                    "type": "STRING",
+                    "string": "Exception has been occured on the running work flow!!!!!"
+                  }
+                },
+                {
+                  "name": "appendTimestamp",
+                  "value": {
+                    "type": "BOOLEAN",
+                    "boolean": true
+                  }
+                },
+                {
+                  "name": "logOption",
+                  "value": {
+                    "type": "STRING",
+                    "string": "APPEND_FILE"
+                  }
+                },
+                {
+                  "name": "encodingValue",
+                  "value": {
+                    "type": "STRING",
+                    "string": "ANSI"
+                  }
+                }
+              ]
+            }
+          ],
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "exceptionType",
+              "value": {
+                "type": "EXCEPTION",
+                "exceptionName": "BotException",
+                "packageName": "ErrorHandler"
+              }
+            },
+            {
+              "name": "continueOnError",
+              "value": {
+                "type": "BOOLEAN",
+                "boolean": false
+              }
+            }
+          ],
+          "returns": {
+            "errorMessage": {
+              "type": "VARIABLE",
+              "variableName": "ErrorMessage"
+            },
+            "errorLineNumber": {
+              "type": "VARIABLE",
+              "variableName": "ErrorLineNumber"
+            }
+          }
+        },
+        {
+          "uid": "44b0d1eb-32e3-4665-b553-4a51637aceaf",
+          "commandName": "finally",
+          "packageName": "ErrorHandler",
+          "children": [
+            {
+              "uid": "1c19694d-698f-4eab-ae43-31c73f7ed6d7",
+              "commandName": "logToFile",
+              "packageName": "LogToFile",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "filePath",
+                  "value": {
+                    "type": "FILE",
+                    "expression": "file:///C:/Users/USER/OneDrive/Documents/AA/CreditCardProcessing/Logs/$sCurrentDay$_SuccessLog.txt"
+                  }
+                },
+                {
+                  "name": "logContent",
+                  "value": {
+                    "type": "STRING",
+                    "string": "Work flow has been executed succesfully"
+                  }
+                },
+                {
+                  "name": "appendTimestamp",
+                  "value": {
+                    "type": "BOOLEAN",
+                    "boolean": true
+                  }
+                },
+                {
+                  "name": "logOption",
+                  "value": {
+                    "type": "STRING",
+                    "string": "APPEND_FILE"
+                  }
+                },
+                {
+                  "name": "encodingValue",
+                  "value": {
+                    "type": "STRING",
+                    "string": "ANSI"
+                  }
+                }
+              ]
+            },
+            {
+              "uid": "67707b49-3c0b-4475-971e-7f641f16e344",
+              "commandName": "logVariablesToFile",
+              "packageName": "LogToFile",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "filePath",
+                  "value": {
+                    "type": "FILE",
+                    "expression": "file:///C:/Users/USER/OneDrive/Documents/AA/CreditCardProcessing/Logs/$sCurrentDay$_SuccessLog.txt"
+                  }
+                },
+                {
+                  "name": "logOption",
+                  "value": {
+                    "type": "STRING",
+                    "string": "APPEND_FILE"
+                  }
+                },
+                {
+                  "name": "appendTimestamp",
+                  "value": {
+                    "type": "BOOLEAN",
+                    "boolean": true
+                  }
+                },
+                {
+                  "name": "variables",
+                  "value": {
+                    "type": "VARIABLEMAP",
+                    "variableMapNames": [
+                      "field_api_id",
+                      "document_id"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "disabled": false
+        }
+      ],
+      "disabled": false,
+      "annotation": {
+        "type": "STRING",
+        "string": "Error Handler"
+      }
+    }
+  ],
+  "variables": [
+    {
+      "name": "APIKey",
+      "description": "",
+      "type": "CREDENTIAL",
+      "readOnly": true,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": "d112794a-dddc-48f1-bf9f-36d7261218af"
+      }
+    },
+    {
+      "name": "UserName",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": "d112794a-dddc-48f1-bf9f-36d7261218af"
+      }
+    },
+    {
+      "name": "responseDocumentFields",
+      "description": "",
+      "type": "DICTIONARY",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "subtype": "STRING",
+      "defaultValue": {
+        "type": "DICTIONARY",
+        "dictionary": []
+      }
+    },
+    {
+      "name": "document_id",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": true,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": "227c9721-6dbc-4431-b0b7-b2c755475554"
+      }
+    },
+    {
+      "name": "field_api_id",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "responseDownload",
+      "description": "",
+      "type": "DICTIONARY",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "subtype": "STRING",
+      "defaultValue": {
+        "type": "DICTIONARY",
+        "dictionary": []
+      }
+    },
+    {
+      "name": "ErrorMessage",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "ErrorLineNumber",
+      "description": "",
+      "type": "NUMBER",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "NUMBER",
+        "number": "0"
+      }
+    },
+    {
+      "name": "sCurrentDay",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    }
+  ],
+  "packages": [
+    {
+      "name": "Comment",
+      "version": "2.17.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Datetime",
+      "version": "2.16.1",
+      "settingsAttributes": []
+    },
+    {
+      "name": "ErrorHandler",
+      "version": "2.13.0-20241115-120032",
+      "settingsAttributes": []
+    },
+    {
+      "name": "LogToFile",
+      "version": "3.10.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Rest",
+      "version": "3.26.1",
+      "settingsAttributes": []
+    },
+    {
+      "name": "System",
+      "version": "3.16.0",
+      "settingsAttributes": []
+    }
+  ],
+  "properties": {
+    "botCodeVersion": "7",
+    "improvedNumberSupport": true,
+    "timeout": "0s",
+    "automationPriority": "PRIORITY_MEDIUM",
+    "runInChildWindow": false,
+    "runInChildWindowMode": "DESKTOP"
+  },
+  "workItemTemplateName": null
+}
